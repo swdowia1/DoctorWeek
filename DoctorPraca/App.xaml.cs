@@ -1,4 +1,5 @@
-﻿using DoctorPraca.Model;
+﻿using DoctorPraca.Data;
+using DoctorPraca.Model;
 using DoctorPraca.Services;
 using Microsoft.EntityFrameworkCore;
 using System.Configuration;
@@ -13,7 +14,7 @@ namespace DoctorPraca
     /// </summary>
     public partial class App : Application
     {
-        protected override void OnStartup(StartupEventArgs e)
+        protected override async void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
 
@@ -33,7 +34,8 @@ namespace DoctorPraca
 
             // Aktualizacja struktury bazy zgodnie z migracjami
             context.Database.Migrate();
-
+            // Dane testowe
+            await SeedData.InitializeAsync(context);
             var workplaceService = new WorkplaceService(context);
 
             var window = new MainWindow(workplaceService);
