@@ -1,4 +1,5 @@
-﻿using DoctorPraca.Model;
+﻿using DoctorPraca.Dialogs;
+using DoctorPraca.Model;
 using DoctorPraca.Services;
 using System.Text;
 using System.Windows;
@@ -28,7 +29,12 @@ namespace DoctorPraca
                 _workplaceService = workplaceService;
 
                 Loaded += MainWindow_Loaded;
+            
+            if (DialogService.ShowQuestion("Czy na pewno chcesz usunąć przychodnię?"))
+            {
+                DialogService.ShowInfo("Dane zostały zapisane.");
             }
+        }
 
             private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
             {

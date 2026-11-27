@@ -6,7 +6,78 @@
         xmlns:local="clr-namespace:DoctorPraca"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Nagłówek -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,25">
+            <TextBlock Text="DoctorPraca"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="#202938"/>
+
+            <TextBlock Text="Zarządzanie przychodniami i miejscami pracy"
+                       FontSize="14"
+                       Foreground="#7B8494"
+                       Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <!-- Pasek narzędzi -->
+        <DockPanel Grid.Row="1" Margin="0,0,0,15">
+
+            <TextBlock Text="Lista przychodni"
+                       FontSize="19"
+                       FontWeight="SemiBold"
+                       VerticalAlignment="Center"/>
+
+            <Button Content="+ Dodaj przychodnię"
+                    DockPanel.Dock="Right"
+                    Width="170"
+                    Height="38"
+                    Background="#2878D0"
+                    Foreground="White"
+                    BorderThickness="0"
+                    FontWeight="SemiBold"
+                    Cursor="Hand"/>
+        </DockPanel>
+
+        <!-- Lista przychodni -->
+        <DataGrid x:Name="dgWorkplaces"
+                  Grid.Row="2"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal"
+                  Background="White"
+                  BorderThickness="0"
+                  RowHeight="48"
+                  FontSize="14">
+
+            <DataGrid.Columns>
+
+                <DataGridTextColumn Header="Nazwa"
+                                    Binding="{Binding Name}"
+                                    Width="2*"/>
+
+                <DataGridTextColumn Header="Adres"
+                                    Binding="{Binding Address}"
+                                    Width="2*"/>
+
+                <DataGridTextColumn Header="Uwagi"
+                                    Binding="{Binding Notes}"
+                                    Width="2*"/>
+
+                <DataGridCheckBoxColumn Header="Aktywna"
+                                        Binding="{Binding IsActive}"
+                                        Width="100"/>
+
+            </DataGrid.Columns>
+        </DataGrid>
 
     </Grid>
 </Window>
