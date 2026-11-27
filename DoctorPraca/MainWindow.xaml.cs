@@ -1,6 +1,7 @@
 ﻿using DoctorPraca.Dialogs;
 using DoctorPraca.Model;
 using DoctorPraca.Services;
+using DoctorPraca.VM;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -27,30 +28,53 @@ namespace DoctorPraca
                 InitializeComponent();
 
                 _workplaceService = workplaceService;
+          
+
 
                 Loaded += MainWindow_Loaded;
             
-            if (DialogService.ShowQuestion("Czy na pewno chcesz usunąć przychodnię?"))
-            {
-                DialogService.ShowInfo("Dane zostały zapisane.");
-            }
+            //if (DialogService.ShowQuestion("Czy na pewno chcesz usunąć przychodnię?"))
+            //{
+            //    DialogService.ShowInfo("Dane zostały zapisane.");
+            //}
         }
 
             private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
             {
-                await AddTestWorkplaceAsync();
-            }
-
-            private async Task AddTestWorkplaceAsync()
+                await LoadWorkplacesAsync();
+            //await _workplaceService.DeleteAsync(2);
+          
+        }
+        private async Task LoadWorkplacesAsync()
+        {
+            try
             {
-                var workplace = new Workplace
-                {
-                    Name = "Przychodnia Centrum",
-                    Address = "Warszawa",
-                    Notes = "Praca w poniedziałki"
-                };
-
-                await _workplaceService.AddAsync(workplace);
+                dgWorkplaces.ItemsSource =
+                    await _workplaceService.GetAllAsync();
+            }
+            catch (Exception ex)
+            {
+                DialogService.ShowError(
+                    $"Nie udało się pobrać listy przychodni.\n{ex.Message}");
             }
         }
+
+        private void dgWorkplaces_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            if (dgWorkplaces.SelectedItem is not Workplace workplace)
+                return;
+
+            var window = new WorkplaceWindow(
+                workplace,
+                _workplaceService)
+            {
+                Owner = this
+            };
+
+            bool? result = window.ShowDialog();
+
+            if (result == true)
+                _ = LoadWorkplacesAsync();
+        }
+    }
     }

@@ -92,6 +92,34 @@ namespace DoctorPraca.Services
             return true;
         }
 
+        public async Task<bool> DeleteAsync(int id)
+        {
+            var workplace = await _context.Workplaces
+                .FirstOrDefaultAsync(x => x.Id == id);
+
+            if (workplace == null)
+                return false;
+
+            // Sprawdź, czy przychodnia ma przypisane stawki lub wpisy pracy
+            bool hasRateTypes = await _context.RateTypes
+                .AnyAsync(x => x.WorkplaceId == id);
+
+            bool hasWorkEntries = await _context.WorkEntries
+                .AnyAsync(x => x.WorkplaceId == id);
+
+            if (hasRateTypes || hasWorkEntries)
+            {
+                throw new InvalidOperationException(
+                    "Nie można usunąć przychodni, ponieważ posiada przypisane cenniki lub historię pracy.");
+            }
+
+            _context.Workplaces.Remove(workplace);
+
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
+
         // Aktywuj ponownie
         public async Task<bool> ActivateAsync(int id)
         {

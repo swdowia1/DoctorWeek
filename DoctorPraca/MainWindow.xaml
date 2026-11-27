@@ -56,10 +56,12 @@
                   Background="White"
                   BorderThickness="0"
                   RowHeight="48"
-                  FontSize="14">
+                  FontSize="14" MouseDoubleClick="dgWorkplaces_MouseDoubleClick">
 
             <DataGrid.Columns>
-
+                <DataGridTextColumn Header="Id"
+                     Binding="{Binding Id}"
+                     Width="2*"/>
                 <DataGridTextColumn Header="Nazwa"
                                     Binding="{Binding Name}"
                                     Width="2*"/>
