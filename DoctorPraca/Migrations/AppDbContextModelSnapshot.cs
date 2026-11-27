@@ -30,9 +30,9 @@ namespace DoctorPraca.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<decimal>("Rate")
+                    b.Property<int>("Rate")
                         .HasPrecision(18, 2)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("WorkplaceId")
                         .HasColumnType("INTEGER");
@@ -59,13 +59,13 @@ namespace DoctorPraca.Migrations
                     b.Property<string>("Notes")
                         .HasColumnType("TEXT");
 
-                    b.Property<decimal>("Quantity")
+                    b.Property<int>("Quantity")
                         .HasPrecision(18, 2)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("INTEGER");
 
-                    b.Property<decimal>("RateSnapshot")
+                    b.Property<int>("RateSnapshot")
                         .HasPrecision(18, 2)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("RateTypeId")
                         .HasColumnType("INTEGER");
