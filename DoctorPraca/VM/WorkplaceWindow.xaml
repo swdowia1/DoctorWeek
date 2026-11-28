@@ -273,6 +273,21 @@
                     <DataGridTextColumn Header="Kwota"
                                         Binding="{Binding Amount, StringFormat={}{0:N2} zł}"
                                         Width="1.2*"/>
+                    <DataGridTemplateColumn Header="Akcje" Width="80">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="🗑"
+                    Width="35"
+                    Height="30"
+                    Background="#FDECEC"
+                    Foreground="#D93025"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="UsunPrace_Click"
+                    ToolTip="Usuń wpis"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
 
                 </DataGrid.Columns>
 

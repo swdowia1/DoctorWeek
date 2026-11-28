@@ -46,7 +46,30 @@ namespace DoctorPraca.VM
 
             Loaded += async (_, _) => await LoadDayAsync();
         }
+        private async void UsunPrace_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is not Button button ||
+        button.DataContext is not DailyWorkRow row)
+                return;
 
+            if (!DialogService.ShowQuestion(
+                $"Czy na pewno chcesz usunąć wpis?\n\n{row.WorkType}\n{row.Description}",
+                "Usuwanie wpisu"))
+                return;
+
+            try
+            {
+                await _workEntryService.DeleteWorkAsync(row.Id);
+
+                await LoadDayAsync();
+
+                DialogService.ShowInfo("Wpis został usunięty.");
+            }
+            catch (Exception ex)
+            {
+                DialogService.ShowError($"Nie udało się usunąć wpisu.\n{ex.Message}");
+            }
+        }
         // ==========================================
         // ŁADOWANIE DANYCH DNIA
         // ==========================================
@@ -65,6 +88,7 @@ namespace DoctorPraca.VM
 
             var rows = entries.Select(x => new DailyWorkRow
             {
+                Id = x.Id,
                 WorkType = x.RateType?.Name ?? "Brak nazwy",
                 Quantity = x.Quantity,
                 HistoricalRate = x.RateSnapshot / 100m,

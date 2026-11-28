@@ -8,6 +8,7 @@ namespace DoctorPraca.VM
 {
     public class DailyWorkRow
     {
+        public int Id { get; set; }
         public string WorkType { get; set; } = "";
 
         public int Quantity { get; set; }

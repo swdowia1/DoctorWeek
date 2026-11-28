@@ -26,6 +26,8 @@ namespace DoctorPraca.VM
 
         public ObservableCollection<RateTypeItem> RateTypes { get; } = new();
 
+        public OtherWorkItem OtherWork { get; } = new();
+
         public AddWorkWindow(
             Workplace workplace,
             DateTime date,
@@ -35,30 +37,26 @@ namespace DoctorPraca.VM
 
             _workplace = workplace;
             _date = date.Date;
-            _workplaceService = workplaceService;   
-          
+            _workplaceService = workplaceService;
 
+            // Czas dla sekcji Inne
+            OtherWork.TimeOptions = CreateTimeOptions();
+
+            // Powiązanie listy z XAML
             RateTypesItemsControl.ItemsSource = RateTypes;
+
+            // Powiązanie okna z właściwością OtherWork
+            DataContext = this;
 
             DateTextBlock.Text = _date.ToString("dd.MM.yyyy");
 
             Loaded += AddWorkWindow_Loaded;
         }
-        private async void DurationButton_Click(
-         object sender,
-         RoutedEventArgs e)
-        {
-            if (sender is not Button button ||
-              button.DataContext is not TimeOption hovered)
-                return; ;
 
-            if (button.Tag is not RateTypeItem rateType)
-                return;
+        // =========================================
+        // POBIERANIE RODZAJÓW PRACY
+        // =========================================
 
-            DialogService.ShowWarning(rateType.Id + " " + rateType.Name + " " + hovered.Minutes);
-            await _workplaceService.AddWork(_workplace.Id, _date, rateType.Id, hovered.Minutes, rateType.Description);
-            DialogResult = true;
-        }
         private async void AddWorkWindow_Loaded(
             object sender,
             RoutedEventArgs e)
@@ -75,24 +73,18 @@ namespace DoctorPraca.VM
 
                 RateTypes.Clear();
 
-                foreach (var rateType in rateTypes)
+                foreach (var rateType in rateTypes.Where(x => x.Rate > 0))
                 {
                     RateTypes.Add(new RateTypeItem
                     {
                         Id = rateType.Id,
                         Name = rateType.Name,
                         Rate = rateType.Rate,
-                        RateDisplay = rateType.Rate == 0
-                            ? "Inne"
-                            : $"{rateType.Rate / 100m:N2}zł/h",
-                        IsCustom = rateType.Rate == 0,
-                      
-                        Description = string.Empty,
+                        RateDisplay = $"{rateType.Rate / 100m:N2} zł/h",
+                        SelectedTimeLabel = "1 h",
                         TimeOptions = CreateTimeOptions()
                     });
                 }
-
-           
             }
             catch (Exception ex)
             {
@@ -103,6 +95,10 @@ namespace DoctorPraca.VM
                     MessageBoxImage.Error);
             }
         }
+
+        // =========================================
+        // GENEROWANIE CZASU
+        // =========================================
 
         private List<TimeOption> CreateTimeOptions()
         {
@@ -134,33 +130,135 @@ namespace DoctorPraca.VM
             return $"{hours} h {remainingMinutes} min";
         }
 
-     
-        private void DurationButton_MouseEnter(object sender, MouseEventArgs e)
+        // =========================================
+        // ZWYKŁE RODZAJE PRACY
+        // =========================================
+
+        private async void DurationButton_Click(
+            object sender,
+            RoutedEventArgs e)
         {
             if (sender is not Button button ||
-                button.DataContext is not TimeOption hovered)
+                button.DataContext is not TimeOption selected)
                 return;
 
             if (button.Tag is not RateTypeItem rateType)
                 return;
 
+            try
+            {
+                await _workplaceService.AddWork(
+                    _workplace.Id,
+                    _date,
+                    rateType.Id,
+                    selected.Minutes);
+
+                DialogResult = true;
+                Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Nie udało się zapisać pracy:\n{ex.Message}",
+                    "Błąd",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
+        private async void OtherDurationButton_Click(
+           object sender,
+           RoutedEventArgs e)
+        {
+            if (sender is not Button button ||
+                button.DataContext is not TimeOption selected)
+                return;
+
+            if (button.Tag is not OtherWorkItem otherWork)
+                return;
+
+            try
+            {
+               
+    int amount = OtherWork.Amount;
+                string description = OtherWork.Description;
+
+                await _workplaceService.AddWorkOther(
+                    _workplace.Id,
+                    _date, description,
+                    selected.Minutes,
+                   
+                    amount);
+
+                DialogResult = true;
+                Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Nie udało się zapisać pracy:\n{ex.Message}",
+                    "Błąd",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
+
+        // =========================================
+        // INNE - WYBÓR CZASU
+        // =========================================
+
+        private void OtherDurationButton_MouseEnter(
+            object sender,
+            MouseEventArgs e)
+        {
+            if (sender is not Button button ||
+                button.DataContext is not TimeOption hovered ||
+                button.Tag is not OtherWorkItem otherWork)
+                return;
+
+            foreach (var option in otherWork.TimeOptions)
+                option.IsHovered = option.Minutes <= hovered.Minutes;
+        }
+
+        private async void OtherDurationButton_MouseLeave(
+            object sender,
+            MouseEventArgs e)
+        {
+            foreach (var option in OtherWork.TimeOptions)
+                option.IsHovered = false;
+        }
+
+       
+        // =========================================
+        // PODŚWIETLANIE CZASU - ZWYKŁE POZYCJE
+        // =========================================
+
+        private void DurationButton_MouseEnter(
+            object sender,
+            MouseEventArgs e)
+        {
+            if (sender is not Button button ||
+                button.DataContext is not TimeOption hovered ||
+                button.Tag is not RateTypeItem rateType)
+                return;
+
             foreach (var option in rateType.TimeOptions)
                 option.IsHovered = option.Minutes <= hovered.Minutes;
         }
-     
-        private void DurationButton_MouseLeave(object sender, MouseEventArgs e)
+
+        private void DurationButton_MouseLeave(
+            object sender,
+            MouseEventArgs e)
         {
             foreach (var rateType in RateTypes)
             {
                 foreach (var option in rateType.TimeOptions)
-                {
                     option.IsHovered = false;
-                }
             }
         }
-       
 
-      
+        // =========================================
+        // ANULOWANIE
+        // =========================================
 
         private void Anuluj_Click(
             object sender,

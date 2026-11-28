@@ -538,8 +538,7 @@ namespace DoctorPraca.Services
             int workplaceId,
             DateTime date,
             int rateTypeId,
-            int minutes,
-            string description)
+            int minutes)
         {
             if (minutes <= 0)
                 throw new ArgumentException("Czas pracy musi być większy od zera.");
@@ -569,9 +568,41 @@ namespace DoctorPraca.Services
                 Date = date.Date,
                 Quantity = minutes,
                 RateSnapshot = rateType.Rate,
-                Notes = string.IsNullOrWhiteSpace(description)
-                    ? null
-                    : description.Trim()
+                Notes = rateType.Name
+            };
+
+            _context.WorkEntries.Add(workEntry);
+
+            await _context.SaveChangesAsync();
+        }
+        public async Task AddWorkOther(
+           int workplaceId,
+           DateTime date,
+           string notes,
+           int minutes,
+           int rate)
+        {
+            if (minutes <= 0)
+                throw new ArgumentException("Czas pracy musi być większy od zera.");
+
+            // Sprawdź, czy przychodnia istnieje.
+            bool workplaceExists = await _context.Workplaces
+                .AnyAsync(x => x.Id == workplaceId);
+
+            if (!workplaceExists)
+                throw new InvalidOperationException("Nie znaleziono przychodni.");
+
+            
+
+            // Utwórz wpis pracy.
+            var workEntry = new WorkEntry
+            {
+                WorkplaceId = workplaceId,
+                RateTypeId = 1,
+                Date = date.Date,
+                Quantity = minutes,
+                RateSnapshot = rate*100,
+                Notes =notes
             };
 
             _context.WorkEntries.Add(workEntry);
@@ -579,5 +610,12 @@ namespace DoctorPraca.Services
             await _context.SaveChangesAsync();
         }
 
+        internal async Task DeleteWorkAsync(int id)
+        {
+            var workEntry = await _context.WorkEntries
+                .FirstOrDefaultAsync(x => x.Id == id);
+            _context.WorkEntries.Remove(workEntry);
+            await _context.SaveChangesAsync();
+        }
     }
 }

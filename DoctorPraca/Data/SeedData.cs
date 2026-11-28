@@ -56,10 +56,11 @@ namespace DoctorPraca.Data
             };
 
             context.RateTypes.AddRange(
+                Inne,
                 Konsultacja,
-                Zabieg,
-                Inne);
-
+                Zabieg
+                );
+            
             // 3. Wpisy pracy
             var entries = new List<WorkEntry>
         {
