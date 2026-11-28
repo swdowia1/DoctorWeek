@@ -1,0 +1,335 @@
+﻿<Window x:Class="DoctorPraca.VM.AddWorkWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Dodaj pracę"
+        Width="1150"
+        Height="650"
+        MinWidth="900"
+        MinHeight="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Background="#F5F7FA">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <!-- KOLORY -->
+
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#2878D0"/>
+        <SolidColorBrush x:Key="TextBrush" Color="#26364A"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="#DCE3EB"/>
+        <SolidColorBrush x:Key="SelectedBrush" Color="#2878D0"/>
+        <SolidColorBrush x:Key="NormalBrush" Color="#FFFFFF"/>
+
+        <!-- PRZYCISK CZASU -->
+
+        <Style x:Key="TimeButton" TargetType="Button">
+
+            <Setter Property="Width" Value="55"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#26364A"/>
+            <Setter Property="BorderBrush" Value="#DCE3EB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="2"/>
+
+            <Style.Triggers>
+
+                <DataTrigger Binding="{Binding IsHovered}" Value="True">
+                    <Setter Property="Background" Value="#2878D0"/>
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="BorderBrush" Value="#2878D0"/>
+                </DataTrigger>
+
+            </Style.Triggers>
+
+        </Style>
+
+        <!-- PRZYCISK GŁÓWNY -->
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+
+            <Setter Property="Background" Value="#2878D0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="22,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+
+        </Style>
+
+        <!-- PRZYCISK ANULUJ -->
+
+        <Style x:Key="CancelButton" TargetType="Button">
+
+            <Setter Property="Background" Value="#E8EDF4"/>
+            <Setter Property="Foreground" Value="#26364A"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="22,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="22">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ================================= -->
+        <!-- NAGŁÓWEK                         -->
+        <!-- ================================= -->
+
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+
+                <TextBlock Text="Dodaj pracę"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Foreground="#26364A"/>
+
+                <TextBlock x:Name="DateTextBlock"
+                           Text="sobota, 28.11.2026"
+                           FontSize="13"
+                           Foreground="#718096"
+                           Margin="0,5,0,0"/>
+
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                    Content="✕"
+                    Width="35"
+                    Height="35"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    FontSize="18"
+                    Foreground="#718096"
+                    Cursor="Hand"
+                    />
+
+        </Grid>
+
+        <!-- ================================= -->
+        <!-- LISTA RODZAJÓW PRAC              -->
+        <!-- ================================= -->
+
+        <Border Grid.Row="1"
+                Background="White"
+                BorderBrush="#DCE3EB"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="15">
+
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- NAGŁÓWEK KOLUMN -->
+
+                <Grid Grid.Row="0"
+                      Margin="0,0,0,10">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="90"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0"
+                               Text="Rodzaj pracy"
+                               FontWeight="SemiBold"
+                               Foreground="#718096"/>
+
+                    <TextBlock Grid.Column="1"
+                               Text="Stawka"
+                               FontWeight="SemiBold"
+                               Foreground="#718096"/>
+
+                    <TextBlock Grid.Column="2"
+                               Text="Czas pracy"
+                               FontWeight="SemiBold"
+                               Foreground="#718096"/>
+
+                </Grid>
+
+                <Border Grid.Row="0"
+                        BorderBrush="#DCE3EB"
+                        BorderThickness="0,0,0,1"
+                        VerticalAlignment="Bottom"/>
+
+                <!-- DYNAMICZNA LISTA -->
+
+                <ScrollViewer Grid.Row="1"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Auto">
+
+                    <ItemsControl x:Name="RateTypesItemsControl">
+
+                        <ItemsControl.ItemTemplate>
+
+                            <DataTemplate>
+
+                                <Border BorderBrush="#DCE3EB"
+                                        BorderThickness="0,0,0,1"
+                                        Padding="0,15">
+
+                                    <Grid>
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="90"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- NAZWA -->
+
+                                        <TextBlock Grid.Column="0"
+                                                   Text="{Binding Name}"
+                                                   FontSize="14"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#26364A"
+                                                   VerticalAlignment="Top"
+                                                   Margin="0,8,5,0"/>
+
+                                        <!-- STAWKA -->
+
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding RateDisplay}"
+                                                   FontSize="13"
+                                                   Foreground="#26364A"
+                                                   VerticalAlignment="Top"
+                                                   Margin="0,8,5,0"/>
+
+                                        <!-- CZAS I OPIS -->
+
+                                        <StackPanel Grid.Column="2">
+
+                                            <!-- OPIS DLA RATE = 0 -->
+
+                                            <TextBox x:Name="txtOpis" Text="{Binding Description,
+                                                UpdateSourceTrigger=PropertyChanged}"
+                                                    Visibility="{Binding IsCustom, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                     Height="34"
+                                                     Padding="8,5"
+                                                     FontSize="13"
+                                                     BorderBrush="#DCE3EB"
+                                                     BorderThickness="1"
+                                                     VerticalContentAlignment="Center"
+                                                     Margin="2,0,2,8"
+                                                     ToolTip="Wpisz opis wykonanej pracy"
+                                                     />
+
+                                            <!-- PRZYCISKI CZASU -->
+
+                                            <ItemsControl ItemsSource="{Binding TimeOptions}">
+
+                                                <ItemsControl.ItemsPanel>
+
+                                                    <ItemsPanelTemplate>
+                                                        <WrapPanel/>
+                                                    </ItemsPanelTemplate>
+
+                                                </ItemsControl.ItemsPanel>
+
+                                                <ItemsControl.ItemTemplate>
+
+                                                    <DataTemplate>
+
+                                                        <Button Content="{Binding Label}"
+                                                             
+                                                                 Tag="{Binding DataContext, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                                  MouseEnter="DurationButton_MouseEnter"
+                                                                MouseLeave="DurationButton_MouseLeave"
+                                                                Click="DurationButton_Click"
+                                                                Style="{StaticResource TimeButton}"
+                                                   />
+
+                                                    </DataTemplate>
+
+                                                </ItemsControl.ItemTemplate>
+
+                                            </ItemsControl>
+
+                                            <!-- WYBRANY CZAS -->
+
+                                            <TextBlock Text="{Binding SelectedTimeLabel}"
+                                                       FontSize="11"
+                                                       Foreground="#2878D0"
+                                                       Margin="3,6,0,0"/>
+
+                                        </StackPanel>
+
+                                    </Grid>
+
+                                </Border>
+
+                            </DataTemplate>
+
+                        </ItemsControl.ItemTemplate>
+
+                    </ItemsControl>
+
+                </ScrollViewer>
+
+            </Grid>
+
+        </Border>
+
+        <!-- ================================= -->
+        <!-- STOPKA                           -->
+        <!-- ================================= -->
+
+        <Grid Grid.Row="2" Margin="0,18,0,0">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel VerticalAlignment="Center">
+
+                <TextBlock x:Name="SelectionInfoTextBlock"
+                           Text="Wybierz czas wykonanej pracy"
+                           FontSize="13"
+                           Foreground="#718096"/>
+
+            </StackPanel>
+
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal">
+
+                <Button Content="Anuluj"
+                        Style="{StaticResource CancelButton}"
+                        Margin="0,0,10,0"
+                        Click="Anuluj_Click"
+
+                   />
+
+            </StackPanel>
+
+        </Grid>
+
+    </Grid>
+
+</Window>

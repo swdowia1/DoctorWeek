@@ -69,51 +69,11 @@ namespace DoctorPraca.Data
                 Workplace = workplace,
                 RateType = Konsultacja,
                 Date = startDate,
-                Quantity = 5,
+                Quantity = 300,
                 RateSnapshot = 10000,
                 Notes = "Konsultacje"
             },
-            new()
-            {
-                Workplace = workplace,
-                RateType = Zabieg,
-                Date = startDate,
-                Quantity = 2,
-                RateSnapshot = 20000,
-                Notes = "Zabiegi"
-            },
-
-            // 3 listopada
-            new()
-            {
-                Workplace = workplace,
-                RateType = Konsultacja,
-                Date = startDate,
-                Quantity = 4,
-                RateSnapshot = 15000,
-                Notes = "Konsultacje"
-            },
-            new()
-            {
-                Workplace = workplace,
-                RateType = Zabieg,
-                Date =startDate,
-                Quantity = 1,
-                RateSnapshot = 30000,
-                Notes = "Zabieg – indywidualna stawka"
-            },
-
-            // 5 listopada
-            new()
-            {
-                Workplace = workplace,
-                RateType = Inne,
-                Date = startDate,
-                Quantity = 1,
-                RateSnapshot = 18000,
-                Notes = "Zabieg macania glowa"
-            },
-
+            
             
         };
 

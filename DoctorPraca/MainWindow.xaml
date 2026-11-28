@@ -36,7 +36,7 @@
 
             <Button Content="+ Dodaj przychodnię"
         DockPanel.Dock="Right"
-        Width="170"/>
+        Width="170" />
          
             <Button Content="Open localdata"
         DockPanel.Dock="Right"

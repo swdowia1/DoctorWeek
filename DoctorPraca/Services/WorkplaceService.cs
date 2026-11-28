@@ -521,5 +521,63 @@ namespace DoctorPraca.Services
 
             return true;
         }
+
+        internal async Task<IEnumerable<RateType>> GetActiveRateTypesAsync(int id)
+        {
+            var rateTypes = await _context.RateTypes
+     .Where(x => x.WorkplaceId == id &&
+                 x.IsActive)
+     .OrderBy(x => x.Id)
+     .AsNoTracking()
+     .ToListAsync();
+            return rateTypes;
+        }
+
+
+        public async Task AddWork(
+            int workplaceId,
+            DateTime date,
+            int rateTypeId,
+            int minutes,
+            string description)
+        {
+            if (minutes <= 0)
+                throw new ArgumentException("Czas pracy musi być większy od zera.");
+
+            // Sprawdź, czy przychodnia istnieje.
+            bool workplaceExists = await _context.Workplaces
+                .AnyAsync(x => x.Id == workplaceId);
+
+            if (!workplaceExists)
+                throw new InvalidOperationException("Nie znaleziono przychodni.");
+
+            // Pobierz typ pracy przypisany do tej przychodni.
+            var rateType = await _context.RateTypes
+                .FirstOrDefaultAsync(x =>
+                    x.Id == rateTypeId &&
+                    x.WorkplaceId == workplaceId &&
+                    x.IsActive);
+
+            if (rateType == null)
+                throw new InvalidOperationException("Nie znaleziono aktywnego rodzaju pracy.");
+
+            // Utwórz wpis pracy.
+            var workEntry = new WorkEntry
+            {
+                WorkplaceId = workplaceId,
+                RateTypeId = rateTypeId,
+                Date = date.Date,
+                Quantity = minutes,
+                RateSnapshot = rateType.Rate,
+                Notes = string.IsNullOrWhiteSpace(description)
+                    ? null
+                    : description.Trim()
+            };
+
+            _context.WorkEntries.Add(workEntry);
+
+            await _context.SaveChangesAsync();
+        }
+
     }
 }

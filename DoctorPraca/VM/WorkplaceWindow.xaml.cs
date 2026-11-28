@@ -1,4 +1,5 @@
-﻿using DoctorPraca.Model;
+﻿using DoctorPraca.Dialogs;
+using DoctorPraca.Model;
 using DoctorPraca.Services;
 using Microsoft.Win32;
 using System;
@@ -68,7 +69,7 @@ namespace DoctorPraca.VM
                 Quantity = x.Quantity,
                 HistoricalRate = x.RateSnapshot / 100m,
                 Description = x.Notes ?? x.RateType?.Name ?? "",
-                Amount = x.Quantity*(x.RateSnapshot / 100m),
+                Amount = x.Quantity*(x.RateSnapshot / 100m)/60m,
             
             }).ToList();
 
@@ -123,6 +124,36 @@ namespace DoctorPraca.VM
             _selectedDate = DateTime.Today;
 
             await LoadDayAsync();
+        }
+
+        private void btnInfo_Click(object sender, RoutedEventArgs e)
+        {
+            var window = new AddWorkWindow(
+        _workplace,
+        _selectedDate,
+        _workEntryService);
+
+            window.Owner = this;
+
+            if (window.ShowDialog() == true)
+            {
+                _ = LoadDayAsync();
+            }
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            var window = new AddWorkWindow(
+       _workplace,
+       _selectedDate,
+       _workEntryService);
+
+            window.Owner = this;
+
+            if (window.ShowDialog() == true)
+            {
+                _ = LoadDayAsync();
+            }
         }
 
         // ==========================================

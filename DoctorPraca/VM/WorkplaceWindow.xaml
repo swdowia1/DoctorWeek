@@ -82,7 +82,8 @@
             <Button Grid.Column="1"
                     Content="+  Dodaj pracę"
                     Style="{StaticResource PrimaryButton}"
-                    VerticalAlignment="Center"
+                    
+                    VerticalAlignment="Center" Click="Button_Click"
                  />
 
         </Grid>
@@ -143,6 +144,10 @@
                             Style="{StaticResource NavigationButton}"
                             Width="120"
                             Click="NastepnyDzien_Click"/>
+                    <Button x:Name="btnInfo" Content="Info"
+        Style="{StaticResource NavigationButton}"
+        Width="120" Click="btnInfo_Click"
+       />
 
                 </StackPanel>
 
@@ -253,9 +258,9 @@
                                         Binding="{Binding WorkType}"
                                         Width="1.2*"/>
 
-                    <DataGridTextColumn Header="Ilość"
-                                        Binding="{Binding Quantity}"
-                                        Width="0.5*"/>
+                    <DataGridTextColumn Header="Czas"
+                    Binding="{Binding QuantityFormatted}"
+                    Width="0.5*"/>
 
                     <DataGridTextColumn Header="Stawka historyczna"
                                         Binding="{Binding HistoricalRate, StringFormat={}{0:N2} zł}"
