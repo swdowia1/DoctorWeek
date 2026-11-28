@@ -1,7 +1,9 @@
 ﻿using DoctorPraca.Model;
 using DoctorPraca.Services;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -38,5 +40,33 @@ namespace DoctorPraca.VM
            
         }
 
+        private async void Button_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+               
+                string html = await _service
+                    .GenerateHtmlReportAsync(_workplace.Id);
+
+                await File.WriteAllTextAsync(
+                    "dane.html",
+                    html,
+                    new UTF8Encoding(true));
+
+                MessageBox.Show(
+                    "Raport HTML został wygenerowany.",
+                    "Eksport zakończony",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Nie udało się wygenerować raportu:\n{ex.Message}",
+                    "Błąd eksportu",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
     }
 }

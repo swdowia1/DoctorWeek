@@ -70,10 +70,6 @@ namespace DoctorPraca.Migrations
                     b.Property<int>("RateTypeId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<decimal>("TotalAmount")
-                        .HasPrecision(18, 2)
-                        .HasColumnType("TEXT");
-
                     b.Property<int>("WorkplaceId")
                         .HasColumnType("INTEGER");
 

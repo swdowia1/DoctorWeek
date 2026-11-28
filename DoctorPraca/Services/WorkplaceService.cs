@@ -2,7 +2,9 @@
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -15,6 +17,375 @@ namespace DoctorPraca.Services
         public WorkplaceService(AppDbContext context)
         {
             _context = context;
+        }
+
+        public async Task<string> GenerateHtmlReportAsync(int workplaceId)
+        {
+            var workplace = await _context.Workplaces
+                .AsNoTracking()
+                .FirstOrDefaultAsync(x => x.Id == workplaceId);
+
+            if (workplace == null)
+                throw new InvalidOperationException("Nie znaleziono przychodni.");
+
+            var entries = await _context.WorkEntries
+                .AsNoTracking()
+                .Include(x => x.RateType)
+                .Where(x => x.WorkplaceId == workplaceId)
+                .OrderBy(x => x.Date)
+                .ToListAsync();
+
+            var culture = CultureInfo.GetCultureInfo("pl-PL");
+            var sb = new StringBuilder();
+
+            string Encode(string? value)
+                => WebUtility.HtmlEncode(value ?? "");
+
+            string Money(decimal value)
+                => value.ToString("C2", culture);
+
+            string RateMoney(int grosze)
+                => Money(grosze / 100m);
+
+           
+
+            sb.AppendLine("""
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raport przychodni</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f1f5f9;
+        color: #1e293b;
+        margin: 0;
+        padding: 30px;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .header {
+        background: #17324d;
+        color: white;
+        padding: 30px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+    }
+
+    .header h1 {
+        margin: 0 0 10px;
+    }
+
+    .header p {
+        margin: 5px 0;
+        color: #dbeafe;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .card {
+        background: white;
+        padding: 22px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px #0000000c;
+    }
+
+    .card .label {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .card .value {
+        font-size: 25px;
+        font-weight: bold;
+        margin-top: 8px;
+        color: #15803d;
+    }
+
+    .section {
+        background: white;
+        padding: 22px;
+        border-radius: 10px;
+        margin-bottom: 22px;
+    }
+
+    h2 {
+        margin-top: 0;
+        color: #17324d;
+    }
+
+    h3 {
+        margin-top: 25px;
+        color: #334155;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    th, td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+        background: #f1f5f9;
+        color: #475569;
+    }
+
+    .amount {
+        text-align: right;
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    .description {
+        color: #64748b;
+        font-size: 13px;
+        white-space: pre-wrap;
+        margin-top: 4px;
+    }
+
+    .subtotal {
+        text-align: right;
+        font-size: 18px;
+        font-weight: bold;
+        margin-top: 15px;
+        color: #15803d;
+    }
+
+    .empty {
+        color: #64748b;
+        padding: 20px 0;
+    }
+
+    .footer {
+        text-align: center;
+        color: #94a3b8;
+        font-size: 12px;
+        margin-top: 30px;
+    }
+
+    @media print {
+        body {
+            background: white;
+            padding: 0;
+        }
+
+        .header {
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .card, .section {
+            box-shadow: none;
+            border: 1px solid #ddd;
+            break-inside: avoid;
+        }
+
+        button {
+            display: none;
+        }
+    }
+
+    @media (max-width: 650px) {
+        body {
+            padding: 10px;
+        }
+
+        .section {
+            padding: 12px;
+            overflow-x: auto;
+        }
+
+        table {
+            min-width: 600px;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+""");
+
+            // Nagłówek
+            sb.AppendLine("<div class='header'>");
+            sb.AppendLine("<h1>Raport pracy</h1>");
+            sb.AppendLine($"<h2 style='color:white'>{Encode(workplace.Name)}</h2>");
+
+            if (!string.IsNullOrWhiteSpace(workplace.Address))
+                sb.AppendLine($"<p>{Encode(workplace.Address)}</p>");
+
+            if (!string.IsNullOrWhiteSpace(workplace.Notes))
+                sb.AppendLine($"<p>{Encode(workplace.Notes)}</p>");
+
+            sb.AppendLine("<p>Pełna historia wpisów</p>");
+            sb.AppendLine("</div>");
+
+            // Podsumowanie
+            sb.AppendLine("<div class='cards'>");
+
+         
+
+            sb.AppendLine($"""
+        <div class="card">
+            <div class="label">Liczba wpisów</div>
+            <div class="value">{entries.Count}</div>
+        </div>
+        """);
+
+            sb.AppendLine($"""
+        <div class="card">
+            <div class="label">Liczba miesięcy z wpisami</div>
+            <div class="value">
+                {entries.Select(x => new { x.Date.Year, x.Date.Month }).Distinct().Count()}
+            </div>
+        </div>
+        """);
+
+            sb.AppendLine("</div>");
+
+            // Historia pogrupowana według miesięcy i dni
+            if (entries.Count == 0)
+            {
+                sb.AppendLine("<div class='section empty'>Brak wpisów pracy.</div>");
+            }
+
+            var months = entries
+                .GroupBy(x => new { x.Date.Year, x.Date.Month })
+                .OrderBy(x => x.Key.Year)
+                .ThenBy(x => x.Key.Month);
+
+            foreach (var month in months)
+            {
+                var monthDate = new DateTime(
+                    month.Key.Year,
+                    month.Key.Month,
+                    1);
+
+                sb.AppendLine("<div class='section'>");
+                sb.AppendLine($"<h2>{Encode(monthDate.ToString("MMMM yyyy", culture))}</h2>");
+
+                var days = month
+                    .GroupBy(x => x.Date.Date)
+                    .OrderBy(x => x.Key);
+
+                foreach (var day in days)
+                {
+                    sb.AppendLine("<h3>");
+                    sb.AppendLine(Encode(day.Key.ToString("dddd, dd.MM.yyyy", culture)));
+                    sb.AppendLine("</h3>");
+
+                    sb.AppendLine("""
+                <table>
+                <thead>
+                <tr>
+                    <th>Rodzaj pracy</th>
+                    <th>Ilość</th>
+                    <th>Stawka historyczna</th>
+                    <th>Opis</th>
+                    <th class="amount">Kwota</th>
+                </tr>
+                </thead>
+                <tbody>
+                """);
+
+                    foreach (var entry in day)
+                    {
+                        string rateName = entry.RateType?.Name ?? "Brak typu";
+
+                        sb.AppendLine("<tr>");
+
+                        sb.AppendLine($"<td>{Encode(rateName)}</td>");
+                        sb.AppendLine($"<td>{entry.Quantity}</td>");
+                        sb.AppendLine($"<td>{RateMoney(entry.RateSnapshot)}</td>");
+
+                        sb.AppendLine(
+                            $"<td class='description'>{Encode(entry.Notes)}</td>");
+
+                     
+
+                        sb.AppendLine("</tr>");
+                    }
+
+                    sb.AppendLine("</tbody></table>");
+
+                    
+
+                  
+                }
+
+              
+
+               
+
+                sb.AppendLine("</div>");
+            }
+
+            // Podsumowanie według rodzaju rozliczenia
+            sb.AppendLine("<div class='section'>");
+            sb.AppendLine("<h2>Podsumowanie według rodzaju pracy</h2>");
+
+            sb.AppendLine("""
+        <table>
+        <thead>
+        <tr>
+            <th>Rodzaj pracy</th>
+            <th>Liczba wpisów</th>
+            <th class="amount">Łączna kwota</th>
+        </tr>
+        </thead>
+        <tbody>
+        """);
+
+            var rateGroups = entries
+                .GroupBy(x => x.RateType?.Name ?? "Brak typu")
+                .OrderBy(x => x.Key);
+
+            foreach (var group in rateGroups)
+            {
+                sb.AppendLine("<tr>");
+                sb.AppendLine($"<td>{Encode(group.Key)}</td>");
+                sb.AppendLine($"<td>{group.Count()}</td>");
+               
+                sb.AppendLine("</tr>");
+            }
+
+            sb.AppendLine("</tbody></table>");
+           
+            sb.AppendLine("</div>");
+
+            // Stopka
+            sb.AppendLine($"""
+        <div class="footer">
+            Raport wygenerowany: {DateTime.Now.ToString("dd.MM.yyyy HH:mm", culture)}
+            <br>
+            DoctorPraca
+        </div>
+        """);
+
+            sb.AppendLine("</div></body></html>");
+
+            return sb.ToString();
         }
 
         // Pobierz wszystkie miejsca pracy

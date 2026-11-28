@@ -2,6 +2,8 @@
 using DoctorPraca.Model;
 using DoctorPraca.Services;
 using DoctorPraca.VM;
+using System.Diagnostics;
+using System.IO;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -75,6 +77,23 @@ namespace DoctorPraca
 
             if (result == true)
                 _ = LoadWorkplacesAsync();
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            string folder = System.IO.Path.Combine(
+    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+    "DoctorPraca");
+
+            // Utwórz katalog, jeśli nie istnieje
+            Directory.CreateDirectory(folder);
+
+            // Otwórz w Eksploratorze Windows
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = folder,
+                UseShellExecute = true
+            });
         }
     }
     }

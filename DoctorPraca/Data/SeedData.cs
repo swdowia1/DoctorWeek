@@ -31,15 +31,15 @@ namespace DoctorPraca.Data
             context.Workplaces.Add(workplace);
 
             // 2. Cennik
-            var consultation = new RateType
+            var Konsultacja = new RateType
             {
                 Workplace = workplace,
                 Name = "Konsultacja",
-                Rate = 15000,
+                Rate = 10000,
                 IsActive = true
             };
 
-            var treatment = new RateType
+            var Zabieg = new RateType
             {
                 Workplace = workplace,
                 Name = "Zabieg",
@@ -47,18 +47,18 @@ namespace DoctorPraca.Data
                 IsActive = true
             };
 
-            var workingHour = new RateType
+            var Inne = new RateType
             {
                 Workplace = workplace,
-                Name = "Godzina pracy",
-                Rate = 18000,
+                Name = "Inne",
+                Rate = 0,
                 IsActive = true
             };
 
             context.RateTypes.AddRange(
-                consultation,
-                treatment,
-                workingHour);
+                Konsultacja,
+                Zabieg,
+                Inne);
 
             // 3. Wpisy pracy
             var entries = new List<WorkEntry>
@@ -67,21 +67,19 @@ namespace DoctorPraca.Data
             new()
             {
                 Workplace = workplace,
-                RateType = consultation,
+                RateType = Konsultacja,
                 Date = new DateTime(2026, 11, 2),
                 Quantity = 5,
-                RateSnapshot = 15000,
-                TotalAmount = 750m,
+                RateSnapshot = 10000,
                 Notes = "Konsultacje"
             },
             new()
             {
                 Workplace = workplace,
-                RateType = treatment,
+                RateType = Zabieg,
                 Date = new DateTime(2026, 11, 2),
                 Quantity = 2,
                 RateSnapshot = 20000,
-                TotalAmount = 400m,
                 Notes = "Zabiegi"
             },
 
@@ -89,21 +87,19 @@ namespace DoctorPraca.Data
             new()
             {
                 Workplace = workplace,
-                RateType = consultation,
+                RateType = Konsultacja,
                 Date = new DateTime(2026, 11, 3),
                 Quantity = 4,
                 RateSnapshot = 15000,
-                TotalAmount = 600m,
                 Notes = "Konsultacje"
             },
             new()
             {
                 Workplace = workplace,
-                RateType = treatment,
+                RateType = Zabieg,
                 Date = new DateTime(2026, 11, 3),
                 Quantity = 1,
                 RateSnapshot = 30000,
-                TotalAmount = 300m,
                 Notes = "Zabieg – indywidualna stawka"
             },
 
@@ -111,25 +107,14 @@ namespace DoctorPraca.Data
             new()
             {
                 Workplace = workplace,
-                RateType = workingHour,
+                RateType = Inne,
                 Date = new DateTime(2026, 11, 5),
                 Quantity = 6,
                 RateSnapshot = 18000,
-                TotalAmount = 1080m,
-                Notes = "Godziny pracy"
+                Notes = "Zabieg macania glowa"
             },
 
-            // 6 listopada – inna stawka niż w cenniku
-            new()
-            {
-                Workplace = workplace,
-                RateType = consultation,
-                Date = new DateTime(2026, 11, 6),
-                Quantity = 3,
-                RateSnapshot = 17000,
-                TotalAmount = 510m,
-                Notes = "Konsultacje – zmieniona stawka"
-            }
+            
         };
 
             context.WorkEntries.AddRange(entries);

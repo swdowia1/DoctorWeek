@@ -28,21 +28,20 @@
 
         <!-- Pasek narzędzi -->
         <DockPanel Grid.Row="1" Margin="0,0,0,15">
-
+       
             <TextBlock Text="Lista przychodni"
                        FontSize="19"
                        FontWeight="SemiBold"
                        VerticalAlignment="Center"/>
 
             <Button Content="+ Dodaj przychodnię"
-                    DockPanel.Dock="Right"
-                    Width="170"
-                    Height="38"
-                    Background="#2878D0"
-                    Foreground="White"
-                    BorderThickness="0"
-                    FontWeight="SemiBold"
-                    Cursor="Hand"/>
+        DockPanel.Dock="Right"
+        Width="170"/>
+         
+            <Button Content="Open localdata"
+        DockPanel.Dock="Right"
+        Width="170"
+        Click="Button_Click"/>
         </DockPanel>
 
         <!-- Lista przychodni -->

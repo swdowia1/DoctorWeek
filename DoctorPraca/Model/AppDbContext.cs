@@ -37,10 +37,7 @@ namespace DoctorPraca.Model
                 .Property(x => x.RateSnapshot)
                 .HasPrecision(18, 2);
 
-            modelBuilder.Entity<WorkEntry>()
-                .Property(x => x.TotalAmount)
-                .HasPrecision(18, 2);
-
+           
            
 
             // Relacja Workplace -> RateTypes

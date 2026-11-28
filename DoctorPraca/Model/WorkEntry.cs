@@ -17,8 +17,7 @@ public Workplace Workplace { get; set; } = null!;
         // Stawka zapisana w momencie wykonania pracy.
         public int RateSnapshot { get; set; }
 
-        // Końcowa kwota za wpis.
-        public decimal TotalAmount { get; set; }
+      
 
         public string? Notes { get; set; }
 
