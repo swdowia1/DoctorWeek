@@ -5,15 +5,284 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DoctorPraca.VM"
         mc:Ignorable="d"
-        Title="Przychodnia" Height="450" Width="800">
-    <Grid>
-        <Button Content="Eksportuj raport HTML"
-        
-        Padding="12,7"
-        Margin="5" Click="Button_Click">
-            <Button.ToolTip>
-                Generuje raport HTML dla tej przychodni
-            </Button.ToolTip>
-        </Button>
+        Title="DoctorPraca - Przychodnia"
+        Height="700"
+        Width="1100"
+        MinHeight="550"
+        MinWidth="850"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F7FA">
+
+    <Window.Resources>
+
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#2878D0"/>
+        <SolidColorBrush x:Key="TextBrush" Color="#26364A"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="#DCE3EB"/>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#2878D0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="18,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="NavigationButton" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#26364A"/>
+            <Setter Property="BorderBrush" Value="#DCE3EB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="22,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="25">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- NAGŁÓWEK -->
+        <Grid Grid.Row="0" Margin="0,0,0,22">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal"
+                        VerticalAlignment="Center">
+
+                <TextBlock Text="🏥"
+                           FontSize="32"
+                           Margin="0,0,15,0"/>
+
+                <StackPanel>
+                    <TextBlock Text="Przychodnia"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Foreground="#172B4D"/>
+
+                    <TextBlock Text="Historia wykonanych prac"
+                               FontSize="13"
+                               Foreground="#718096"/>
+                </StackPanel>
+
+            </StackPanel>
+
+            <Button Grid.Column="1"
+                    Content="+  Dodaj pracę"
+                    Style="{StaticResource PrimaryButton}"
+                    VerticalAlignment="Center"
+                 />
+
+        </Grid>
+
+        <!-- NAWIGACJA DATY -->
+        <Border Grid.Row="1"
+                Background="White"
+                CornerRadius="8"
+                BorderBrush="#DCE3EB"
+                BorderThickness="1"
+                Padding="15"
+                Margin="0,0,0,15">
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0"
+                        Content="←  Wstecz"
+                        Style="{StaticResource NavigationButton}"
+                        Width="140"
+                        HorizontalAlignment="Right"
+                        Click="PoprzedniDzien_Click"/>
+
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center"
+                            Margin="30,0">
+
+                    <TextBlock Text="▦"
+                               FontSize="20"
+                               Margin="0,0,10,0"
+                               Foreground="#2878D0"/>
+
+                    <TextBlock x:Name="DataTextBlock"
+                               Text="sobota, 28.11.2026"
+                               FontSize="17"
+                               FontWeight="SemiBold"
+                               Foreground="#26364A"
+                               VerticalAlignment="Center"/>
+
+                </StackPanel>
+
+                <StackPanel Grid.Column="2"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Left">
+
+                    <Button Content="Dzisiaj"
+                            Style="{StaticResource PrimaryButton}"
+                            Margin="0,0,10,0"
+                            Click="Dzisiaj_Click"/>
+
+                    <Button Content="Dalej  →"
+                            Style="{StaticResource NavigationButton}"
+                            Width="120"
+                            Click="NastepnyDzien_Click"/>
+
+                </StackPanel>
+
+            </Grid>
+        </Border>
+
+        <!-- PODSUMOWANIE -->
+        <Grid Grid.Row="2" Margin="0,0,0,15">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Background="White"
+                    CornerRadius="8"
+                    Padding="15"
+                    Margin="0,0,8,0"
+                    BorderBrush="#DCE3EB"
+                    BorderThickness="1">
+
+                <StackPanel>
+                    <TextBlock Text="Liczba prac"
+                               Foreground="#718096"
+                               FontSize="13"/>
+
+                    <TextBlock x:Name="LiczbaPracTextBlock"
+                               Text="13"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               Foreground="#26364A"/>
+                </StackPanel>
+
+            </Border>
+
+            <Border Grid.Column="1"
+                    Background="White"
+                    CornerRadius="8"
+                    Padding="15"
+                    Margin="4,0"
+                    BorderBrush="#DCE3EB"
+                    BorderThickness="1">
+
+                <StackPanel>
+                    <TextBlock Text="Rodzaje prac"
+                               Foreground="#718096"
+                               FontSize="13"/>
+
+                    <TextBlock x:Name="RodzajePracTextBlock"
+                               Text="3"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               Foreground="#26364A"/>
+                </StackPanel>
+
+            </Border>
+
+            <Border Grid.Column="2"
+                    Background="#E6F5EB"
+                    CornerRadius="8"
+                    Padding="15"
+                    Margin="8,0,0,0">
+
+                <StackPanel>
+                    <TextBlock Text="Łączna kwota"
+                               Foreground="#36764A"
+                               FontSize="13"/>
+
+                    <TextBlock x:Name="SumaTextBlock"
+                               Text="1 980,00 zł"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               Foreground="Green"/>
+                </StackPanel>
+
+            </Border>
+
+        </Grid>
+
+        <!-- TABELA PRAC -->
+        <Border Grid.Row="3"
+                Background="White"
+                CornerRadius="8"
+                BorderBrush="#DCE3EB"
+                BorderThickness="1"
+                Padding="5">
+
+            <DataGrid x:Name="PraceDataGrid"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal"
+                      RowHeaderWidth="0"
+                      BorderThickness="0"
+                      FontSize="14"
+                      RowHeight="43"
+                      ColumnHeaderHeight="42"
+                      SelectionMode="Single"
+                      SelectionUnit="FullRow">
+
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn Header="Rodzaj pracy"
+                                        Binding="{Binding WorkType}"
+                                        Width="1.2*"/>
+
+                    <DataGridTextColumn Header="Ilość"
+                                        Binding="{Binding Quantity}"
+                                        Width="0.5*"/>
+
+                    <DataGridTextColumn Header="Stawka historyczna"
+                                        Binding="{Binding HistoricalRate, StringFormat={}{0:N2} zł}"
+                                        Width="1.2*"/>
+
+                    <DataGridTextColumn Header="Opis"
+                                        Binding="{Binding Description}"
+                                        Width="2*"/>
+
+                    <DataGridTextColumn Header="Kwota"
+                                        Binding="{Binding Amount, StringFormat={}{0:N2} zł}"
+                                        Width="1.2*"/>
+
+                </DataGrid.Columns>
+
+            </DataGrid>
+
+        </Border>
+
+        <!-- STOPKA -->
+        <TextBlock Grid.Row="4"
+                   Text="DoctorPraca"
+                   Foreground="#9AA6B2"
+                   FontSize="12"
+                   HorizontalAlignment="Right"
+                   Margin="0,12,0,0"/>
+
     </Grid>
+
 </Window>

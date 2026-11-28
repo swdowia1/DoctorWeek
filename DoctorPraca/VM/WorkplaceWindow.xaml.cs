@@ -3,6 +3,7 @@ using DoctorPraca.Services;
 using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -24,49 +25,127 @@ namespace DoctorPraca.VM
     /// </summary>
     public partial class WorkplaceWindow : Window
     {
-        private readonly WorkplaceService _service;
         private readonly Workplace _workplace;
+        private readonly WorkplaceService _workEntryService;
+
+        private DateTime _selectedDate;
 
         public WorkplaceWindow(
             Workplace workplace,
-            WorkplaceService service)
+            WorkplaceService workEntryService)
         {
             InitializeComponent();
 
             _workplace = workplace;
-            _service = service;
-            this.Title = _workplace.Name;
+            _workEntryService = workEntryService;
 
-           
+            _selectedDate = DateTime.Today;
+
+            Title = $"DoctorPraca - {_workplace.Name}";
+
+            Loaded += async (_, _) => await LoadDayAsync();
         }
 
-        private async void Button_Click(object sender, RoutedEventArgs e)
+        // ==========================================
+        // ŁADOWANIE DANYCH DNIA
+        // ==========================================
+
+        private async Task LoadDayAsync()
         {
-            try
-            {
-               
-                string html = await _service
-                    .GenerateHtmlReportAsync(_workplace.Id);
+            var culture = new CultureInfo("pl-PL");
 
-                await File.WriteAllTextAsync(
-                    "dane.html",
-                    html,
-                    new UTF8Encoding(true));
+            DataTextBlock.Text = _selectedDate.ToString(
+                "dddd, dd.MM.yyyy",
+                culture);
 
-                MessageBox.Show(
-                    "Raport HTML został wygenerowany.",
-                    "Eksport zakończony",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Information);
-            }
-            catch (Exception ex)
+            var entries = await _workEntryService.GetByDateAsync(
+                _workplace.Id,
+                _selectedDate);
+
+            var rows = entries.Select(x => new DailyWorkRow
             {
-                MessageBox.Show(
-                    $"Nie udało się wygenerować raportu:\n{ex.Message}",
-                    "Błąd eksportu",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
-            }
+                WorkType = x.RateType?.Name ?? "Brak nazwy",
+                Quantity = x.Quantity,
+                HistoricalRate = x.RateSnapshot / 100m,
+                Description = x.Notes ?? x.RateType?.Name ?? "",
+                Amount = x.Quantity*(x.RateSnapshot / 100m),
+            
+            }).ToList();
+
+            PraceDataGrid.ItemsSource = rows;
+
+            // Liczba wykonanych prac
+            LiczbaPracTextBlock.Text = rows
+                .Sum(x => x.Quantity)
+                .ToString();
+
+            // Liczba różnych rodzajów prac
+            RodzajePracTextBlock.Text = entries
+                .Select(x => x.RateTypeId)
+                .Distinct()
+                .Count()
+                .ToString();
+
+            // Suma dzienna
+            decimal total = rows.Sum(x => x.Amount);
+
+            SumaTextBlock.Text = total.ToString(
+                "N2",
+                culture) + " zł";
         }
+
+        // ==========================================
+        // NAWIGACJA DATY
+        // ==========================================
+
+        private async void PoprzedniDzien_Click(
+            object sender,
+            RoutedEventArgs e)
+        {
+            _selectedDate = _selectedDate.AddDays(-1);
+
+            await LoadDayAsync();
+        }
+
+        private async void NastepnyDzien_Click(
+            object sender,
+            RoutedEventArgs e)
+        {
+            _selectedDate = _selectedDate.AddDays(1);
+
+            await LoadDayAsync();
+        }
+
+        private async void Dzisiaj_Click(
+            object sender,
+            RoutedEventArgs e)
+        {
+            _selectedDate = DateTime.Today;
+
+            await LoadDayAsync();
+        }
+
+        // ==========================================
+        // DODAWANIE PRACY
+        // ==========================================
+
+        //private async void DodajPrace_Click(
+        //    object sender,
+        //    RoutedEventArgs e)
+        //{
+        //    var window = new AddWorkWindow(
+        //        _workplace,
+        //        _selectedDate,
+        //        _workEntryService)
+        //    {
+        //        Owner = this
+        //    };
+
+        //    if (window.ShowDialog() == true)
+        //    {
+        //        await LoadDayAsync();
+        //    }
+        //}
     }
+
 }

@@ -18,7 +18,23 @@ namespace DoctorPraca.Services
         {
             _context = context;
         }
+        public async Task<List<WorkEntry>> GetByDateAsync(
+    int workplaceId,
+    DateTime date)
+        {
+            var start = date.Date;
+            var end = start.AddDays(1);
 
+            return await _context.WorkEntries
+                .Include(x => x.RateType)
+                .Where(x =>
+                    x.WorkplaceId == workplaceId &&
+                    x.Date >= start &&
+                    x.Date < end)
+                .OrderBy(x => x.CreatedAt)
+                .AsNoTracking()
+                .ToListAsync();
+        }
         public async Task<string> GenerateHtmlReportAsync(int workplaceId)
         {
             var workplace = await _context.Workplaces
