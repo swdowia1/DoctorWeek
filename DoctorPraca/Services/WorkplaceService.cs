@@ -308,7 +308,7 @@ namespace DoctorPraca.Services
                 </thead>
                 <tbody>
                 """);
-
+                    int subtotalCents = 0;
                     foreach (var entry in day)
                     {
                         string rateName = entry.RateType?.Name ?? "Brak typu";
@@ -321,15 +321,15 @@ namespace DoctorPraca.Services
 
                         sb.AppendLine(
                             $"<td class='description'>{Encode(entry.Notes)}</td>");
-
-                     
+                        subtotalCents += entry.RateSnapshot * entry.Quantity;
+                        sb.AppendLine($"<td>{RateMoney(entry.RateSnapshot*entry.Quantity)}</td>");
 
                         sb.AppendLine("</tr>");
                     }
 
                     sb.AppendLine("</tbody></table>");
 
-                    
+                    sb.AppendLine($"<div class='subtotal'>{RateMoney(subtotalCents)}</div>");
 
                   
                 }

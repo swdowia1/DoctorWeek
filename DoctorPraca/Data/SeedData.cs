@@ -18,7 +18,7 @@ namespace DoctorPraca.Data
             {
                 return;
             }
-
+            DateTime startDate = DateTime.Now;
             // 1. Przychodnia
             var workplace = new Workplace
             {
@@ -68,7 +68,7 @@ namespace DoctorPraca.Data
             {
                 Workplace = workplace,
                 RateType = Konsultacja,
-                Date = new DateTime(2026, 11, 2),
+                Date = startDate,
                 Quantity = 5,
                 RateSnapshot = 10000,
                 Notes = "Konsultacje"
@@ -77,7 +77,7 @@ namespace DoctorPraca.Data
             {
                 Workplace = workplace,
                 RateType = Zabieg,
-                Date = new DateTime(2026, 11, 2),
+                Date = startDate,
                 Quantity = 2,
                 RateSnapshot = 20000,
                 Notes = "Zabiegi"
@@ -88,7 +88,7 @@ namespace DoctorPraca.Data
             {
                 Workplace = workplace,
                 RateType = Konsultacja,
-                Date = new DateTime(2026, 11, 3),
+                Date = startDate,
                 Quantity = 4,
                 RateSnapshot = 15000,
                 Notes = "Konsultacje"
@@ -97,7 +97,7 @@ namespace DoctorPraca.Data
             {
                 Workplace = workplace,
                 RateType = Zabieg,
-                Date = new DateTime(2026, 11, 3),
+                Date =startDate,
                 Quantity = 1,
                 RateSnapshot = 30000,
                 Notes = "Zabieg – indywidualna stawka"
@@ -108,8 +108,8 @@ namespace DoctorPraca.Data
             {
                 Workplace = workplace,
                 RateType = Inne,
-                Date = new DateTime(2026, 11, 5),
-                Quantity = 6,
+                Date = startDate,
+                Quantity = 1,
                 RateSnapshot = 18000,
                 Notes = "Zabieg macania glowa"
             },
