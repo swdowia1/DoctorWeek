@@ -7,6 +7,7 @@ using System.Globalization;
 
 using System.Windows;
 using System.Windows.Controls;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 
 namespace DoctorPraca.VM
@@ -17,7 +18,7 @@ namespace DoctorPraca.VM
     public partial class WorkplaceWindow : Window
     {
         private readonly Workplace _workplace;
-        private readonly WorkplaceService _workEntryService;
+        private readonly WorkplaceService _Service;
 
         private DateTime _selectedDate;
 
@@ -28,7 +29,7 @@ namespace DoctorPraca.VM
             InitializeComponent();
 
             _workplace = workplace;
-            _workEntryService = workEntryService;
+            _Service = workEntryService;
 
             _selectedDate = DateTime.Today;
 
@@ -49,7 +50,7 @@ namespace DoctorPraca.VM
 
             try
             {
-                await _workEntryService.DeleteWorkAsync(row.Id);
+                await _Service.DeleteWorkAsync(row.Id);
 
                 await LoadDayAsync();
 
@@ -72,7 +73,7 @@ namespace DoctorPraca.VM
                 "dddd, dd.MM.yyyy",
                 culture);
 
-            var entries = await _workEntryService.GetByDateAsync(
+            var entries = await _Service.GetByDateAsync(
                 _workplace.Id,
                 _selectedDate);
 
@@ -145,7 +146,7 @@ namespace DoctorPraca.VM
             var window = new AddWorkWindow(
         _workplace,
         _selectedDate,
-        _workEntryService);
+        _Service);
 
             window.Owner = this;
 
@@ -160,7 +161,7 @@ namespace DoctorPraca.VM
             var window = new AddWorkWindow(
        _workplace,
        _selectedDate,
-       _workEntryService);
+       _Service);
 
             window.Owner = this;
 
@@ -168,6 +169,23 @@ namespace DoctorPraca.VM
             {
                 _ = LoadDayAsync();
             }
+        }
+
+        private void btnMonthCurrent_Click(object sender, RoutedEventArgs e)
+        {
+            DateTime dateFrom = new DateTime(
+                _selectedDate.Year,
+                _selectedDate.Month,
+                1);
+            DateTime dateTo = dateFrom.AddMonths(1).AddDays(-1);
+            var window = new WorkplaceReportWindow(
+    _Service,
+    _workplace.Id,
+    dateFrom,
+    dateTo);
+
+            window.Owner = this;
+            window.ShowDialog();
         }
 
         // ==========================================

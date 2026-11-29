@@ -57,6 +57,7 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
             <StackPanel Orientation="Horizontal"
@@ -85,6 +86,12 @@
                     
                     VerticalAlignment="Center" Click="Button_Click"
                  />
+            <Button x:Name="btnMonthCurrent" Grid.Column="2"
+        Content="+  miesiac aktualny"
+        Style="{StaticResource PrimaryButton}"
+        
+        VerticalAlignment="Center" Click="btnMonthCurrent_Click" 
+     />
 
         </Grid>
 

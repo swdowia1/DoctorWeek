@@ -18,6 +18,21 @@ namespace DoctorPraca.Services
         {
             _context = context;
         }
+        public async Task<List<WorkEntry>> GetWorkEntriesAsync(
+     int workplaceId,
+     DateTime dateFrom,
+     DateTime dateTo)
+        {
+            return await _context.WorkEntries
+                .AsNoTracking()
+                .Include(x => x.RateType)
+                .Where(x =>
+                    x.WorkplaceId == workplaceId &&
+                    x.Date >= dateFrom.Date &&
+                    x.Date < dateTo.Date.AddDays(1))
+                .OrderBy(x => x.Date)
+                .ToListAsync();
+        }
         public async Task AddWorkplaceAsync(
     string name,
     string? address,
