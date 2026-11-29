@@ -221,7 +221,16 @@ namespace DoctorPraca.Data
             {
                 Workplace = workplace,
                 RateType = Konsultacja,
-                Date = startDate.AddDays(-2),
+                Date = startDate.AddDays(-12),
+                Quantity = 6,
+                RateSnapshot = 10000,
+                Notes = "Konsultacje"
+            },
+             new()
+            {
+                Workplace = workplace,
+                RateType = Konsultacja,
+                Date = startDate.AddDays(-1),
                 Quantity = 6,
                 RateSnapshot = 10000,
                 Notes = "Konsultacje"

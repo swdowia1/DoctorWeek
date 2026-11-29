@@ -1,4 +1,5 @@
 ﻿using DoctorPraca.Model;
+using DoctorPraca.VMclass;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -18,6 +19,40 @@ namespace DoctorPraca.Services
         {
             _context = context;
         }
+
+        #region placowka
+        public async Task<WorkplaceActivity> GetWorkplaceActivityAsync( int workplaceId)
+        {
+            var today = DateTime.Today;
+
+            int diff = ((int)today.DayOfWeek + 6) % 7;
+            var weekStart = today.AddDays(-diff);
+
+            var monthStart = new DateTime(today.Year, today.Month, 1);
+
+            var entries = await _context.WorkEntries
+                .AsNoTracking()
+                .Where(x =>
+                    x.WorkplaceId == workplaceId &&
+                    x.Date >= monthStart &&
+                    x.Date < today.AddDays(1))
+                .ToListAsync();
+
+            return new WorkplaceActivity
+            {
+                HasWorkToday = entries.Any(x => x.Date.Date == today),
+                TodayCount = entries
+                    .Where(x => x.Date.Date == today)
+                    .Sum(x => x.Quantity),
+
+                WeekCount = entries
+                    .Where(x => x.Date.Date >= weekStart)
+                    .Sum(x => x.Quantity),
+
+                MonthCount = entries.Sum(x => x.Quantity)
+            };
+        }
+        #endregion
         public async Task<List<WorkEntry>> GetWorkEntriesAsync(
      int workplaceId,
      DateTime dateFrom,

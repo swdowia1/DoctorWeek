@@ -1,5 +1,7 @@
-﻿using System;
+﻿using DoctorPraca.VMclass;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -17,7 +19,8 @@ namespace DoctorPraca.Model
 
         public string? Notes { get; set; }
 
-
+        [NotMapped]
+        public WorkplaceActivity Activity { get; set; } = new();
         public ICollection<RateType> RateTypes { get; set; }
             = new List<RateType>();
 

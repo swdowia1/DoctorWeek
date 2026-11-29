@@ -42,9 +42,12 @@ namespace DoctorPraca
             // Aktualizacja struktury bazy zgodnie z migracjami
             // Całkowite usunięcie bazy
             //todo nowa baza przy pierwszym uruchomieniu
-            await context.Database.EnsureDeletedAsync();
-            context.Database.Migrate();
-            await SeedData.InitializeAsync(context);
+            //await context.Database.EnsureDeletedAsync();
+            //context.Database.Migrate();
+            //await SeedData.InitializeAsync(context);
+
+
+
             var workplaceService = new WorkplaceService(context);
 
             var window = new MainWindow(workplaceService);

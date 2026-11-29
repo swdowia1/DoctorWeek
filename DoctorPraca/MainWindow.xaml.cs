@@ -22,128 +22,128 @@ namespace DoctorPraca
     /// </summary>
     public partial class MainWindow : Window
     {
-    
-            private readonly WorkplaceService _workplaceService;
+        private readonly WorkplaceService _workplaceService;
 
-            public MainWindow(WorkplaceService workplaceService)
-            {
-                InitializeComponent();
+        public MainWindow(WorkplaceService workplaceService)
+        {
+            InitializeComponent();
 
-                _workplaceService = workplaceService;
-          
-
-
-                Loaded += MainWindow_Loaded;
-            
-            //if (DialogService.ShowQuestion("Czy na pewno chcesz usunąć przychodnię?"))
-            //{
-            //    DialogService.ShowInfo("Dane zostały zapisane.");
-            //}
+            _workplaceService = workplaceService;
         }
 
-            private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
-            {
-                await LoadWorkplacesAsync();
-            //await _workplaceService.DeleteAsync(2);
-          
+        private async void MainWindow_Loaded(
+            object sender,
+            RoutedEventArgs e)
+        {
+            await LoadWorkplacesAsync();
         }
+
+        // Pobieranie przychodni i statystyk
         private async Task LoadWorkplacesAsync()
         {
             try
             {
-                dgWorkplaces.ItemsSource =
-                    await _workplaceService.GetAllAsync();
-            }
-            catch (Exception ex)
-            {
-                DialogService.ShowError(
-                    $"Nie udało się pobrać listy przychodni.\n{ex.Message}");
-            }
-        }
+                var workplaces = await _workplaceService.GetAllAsync();
 
-        private void dgWorkplaces_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            if (dgWorkplaces.SelectedItem is not Workplace workplace)
-                return;
+                decimal weekTotal = 0;
+                decimal monthTotal = 0;
 
-            var window = new WorkplaceWindow(
-                workplace,
-                _workplaceService)
-            {
-                Owner = this
-            };
-
-            bool? result = window.ShowDialog();
-
-            if (result == true)
-                _ = LoadWorkplacesAsync();
-        }
-
-        private void Button_Click(object sender, RoutedEventArgs e)
-        {
-            string folder = System.IO.Path.Combine(
-    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-    "DoctorPraca");
-
-            // Utwórz katalog, jeśli nie istnieje
-            Directory.CreateDirectory(folder);
-
-            // Otwórz w Eksploratorze Windows
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = folder,
-                UseShellExecute = true
-            });
-        }
-        private async void UsunPrzychodnie_Click(
-    object sender,
-    RoutedEventArgs e)
-        {
-            if (sender is not Button button ||
-                button.DataContext is not Workplace workplace)
-                return;
-
-            bool confirm = DialogService.ShowQuestion(
-                $"Czy na pewno chcesz usunąć przychodnię:\n\n" +
-                $"{workplace.Name}\n\n" +
-                "Zostaną również usunięte wszystkie stawki i wpisy historii pracy. " +
-                "Tej operacji nie można cofnąć.",
-                "Usuwanie przychodni");
-
-            if (!confirm)
-                return;
-
-            try
-            {
-                bool deleted = await _workplaceService.DeleteAllAsync(workplace.Id);
-
-                if (!deleted)
+                foreach (var workplace in workplaces)
                 {
-                    DialogService.ShowWarning("Nie znaleziono przychodni.");
-                    return;
+                    workplace.Activity =
+                        await _workplaceService.GetWorkplaceActivityAsync(
+                            workplace.Id);
+
+                    weekTotal += workplace.Activity.WeekCount;
+                    monthTotal += workplace.Activity.MonthCount;
                 }
 
-                DialogService.ShowInfo("Przychodnia została usunięta.");
+                WorkplacesItemsControl.ItemsSource = workplaces;
 
-                await LoadWorkplacesAsync();
+                TotalWorkplacesText.Text = workplaces.Count.ToString();
+                WeekCountText.Text = weekTotal.ToString();
+                MonthCountText.Text = monthTotal.ToString();
             }
             catch (Exception ex)
             {
                 DialogService.ShowError(
-                    $"Nie udało się usunąć przychodni.\n{ex.Message}");
+                    $"Nie udało się pobrać przychodni.\n{ex.Message}");
             }
         }
-        private async void Button_Click_1(object sender, RoutedEventArgs e)
+
+        // Dodawanie przychodni
+        private async void Button_Click_1(
+            object sender,
+            RoutedEventArgs e)
         {
             var window = new AddWorkplaceWindow(_workplaceService)
             {
                 Owner = this
             };
 
-            if (window.ShowDialog() == true)
+            window.ShowDialog();
+
+            await LoadWorkplacesAsync();
+        }
+
+        // Dwukrotne kliknięcie karty
+        private void WorkplaceCard_MouseLeftButtonDown(
+            object sender,
+            MouseButtonEventArgs e)
+        {
+            //if (e.ClickCount != 2)
+            //    return;
+
+            if (sender is not FrameworkElement element ||
+                element.DataContext is not Workplace workplace)
+                return;
+
+            OpenWorkplace(workplace);
+        }
+
+        // Otwarcie szczegółów przychodni
+        private async void OpenWorkplace(Workplace workplace)
+        {
+            // Tutaj wywołaj swoje dotychczasowe okno szczegółów.
+            // Przykład, jeśli Twoje okno nazywa się WorkplaceWindow:
+            //
+            var window = new WorkplaceWindow(
+                
+                workplace, _workplaceService)
             {
+                Owner = this
+            };
+
+             window.ShowDialog();
+
+          
                 await LoadWorkplacesAsync();
+         
+
+        }
+
+        // Dezaktywacja przychodni
+        private async void UsunPrzychodnie_Click(
+            object sender,
+            RoutedEventArgs e)
+        {
+            if (sender is not FrameworkElement element ||
+                element.Tag is not int workplaceId)
+                return;
+            if(DialogService.ShowQuestion("Czy na pewno chcesz dezaktywować tę przychodnię?") != true)
+                return;
+            
+            try
+            {
+                await _workplaceService.DeleteAllAsync(workplaceId);
+
+                await LoadWorkplacesAsync();
+            }
+            catch (Exception ex)
+            {
+                DialogService.ShowError(
+                    $"Nie udało się dezaktywować przychodni.\n{ex.Message}");
             }
         }
     }
-    }
+}
