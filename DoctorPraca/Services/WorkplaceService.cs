@@ -719,7 +719,16 @@ namespace DoctorPraca.Services
 
         internal async Task UpdateRateTypeAsync(RateType rateType)
         {
-            throw new NotImplementedException();
+            var rateTypeUpdate = await _context.RateTypes
+                .Include(x => x.WorkEntries)
+                .FirstOrDefaultAsync(x => x.Id == rateType.Id);
+
+            if (rateTypeUpdate == null)
+                return;
+            rateTypeUpdate.Rate = rateType.Rate;
+            rateTypeUpdate.Name = rateType.Name;
+            _context.RateTypes.Update(rateTypeUpdate);
+           await _context.SaveChangesAsync();
         }
 
         internal async Task<IEnumerable<RateType>> GetRateTypesAsync(int id)
