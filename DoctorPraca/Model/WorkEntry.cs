@@ -10,11 +10,10 @@ public Workplace Workplace { get; set; } = null!;
   public RateType RateType { get; set; } = null!;
         public DateTime Date { get; set; }
 
-        // Ilość godzin, wizyt lub sztuk.
-        // Dla Fixed i OneTime przyjmujemy 1.
+        
         public int Quantity { get; set; } = 1;
 
-        // Stawka zapisana w momencie wykonania pracy.
+      
         public int RateSnapshot { get; set; }
 
       

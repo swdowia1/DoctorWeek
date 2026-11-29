@@ -11,12 +11,12 @@ namespace DoctorPraca.Model
         public int Id { get; set; }
 
         public string Name { get; set; } = string.Empty;
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
 
         public string? Address { get; set; }
 
         public string? Notes { get; set; }
 
-        public bool IsActive { get; set; } = true;
 
         public ICollection<RateType> RateTypes { get; set; }
             = new List<RateType>();

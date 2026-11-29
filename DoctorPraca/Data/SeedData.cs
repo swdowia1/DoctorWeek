@@ -24,8 +24,7 @@ namespace DoctorPraca.Data
             {
                 Name = "Przychodnia Testowa",
                 Address = "Warszawa",
-                Notes = "Dane testowe",
-                IsActive = true
+                Notes = "Dane testowe"
             };
 
             context.Workplaces.Add(workplace);
@@ -35,24 +34,21 @@ namespace DoctorPraca.Data
             {
                 Workplace = workplace,
                 Name = "Konsultacja",
-                Rate = 10000,
-                IsActive = true
+                Rate = 10000
             };
 
             var Zabieg = new RateType
             {
                 Workplace = workplace,
                 Name = "Zabieg",
-                Rate = 20000,
-                IsActive = true
+                Rate = 20000
             };
 
             var Inne = new RateType
             {
                 Workplace = workplace,
                 Name = "Inne",
-                Rate = 0,
-                IsActive = true
+                Rate = 0
             };
 
             context.RateTypes.AddRange(

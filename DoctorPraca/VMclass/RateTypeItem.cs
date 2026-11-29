@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace DoctorPraca.VM
+﻿namespace DoctorPraca.VMclass
 {
     public class RateTypeItem
     {
@@ -16,7 +10,7 @@ namespace DoctorPraca.VM
 
         public string RateDisplay { get; set; } = string.Empty;
 
-       
+
 
 
 
@@ -25,5 +19,4 @@ namespace DoctorPraca.VM
 
         public List<TimeOption> TimeOptions { get; set; } = new();
     }
-
 }

@@ -1,4 +1,4 @@
-﻿namespace DoctorPraca.VM
+﻿namespace DoctorPraca.VMclass
 {
     public class OtherWorkItem
     {
@@ -10,5 +10,4 @@
 
         public List<TimeOption> TimeOptions { get; set; } = new();
     }
-
 }

@@ -1,6 +1,7 @@
 ﻿using DoctorPraca.Dialogs;
 using DoctorPraca.Model;
 using DoctorPraca.Services;
+using DoctorPraca.VMclass;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;

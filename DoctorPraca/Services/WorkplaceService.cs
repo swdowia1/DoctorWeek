@@ -18,6 +18,38 @@ namespace DoctorPraca.Services
         {
             _context = context;
         }
+        public async Task AddWorkplaceAsync(
+    string name,
+    string? address,
+    string? notes)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException("Podaj nazwę przychodni.");
+
+            var workplace = new Workplace
+            {
+                Name = name.Trim(),
+                Address = string.IsNullOrWhiteSpace(address)
+                    ? null
+                    : address.Trim(),
+                Notes = string.IsNullOrWhiteSpace(notes)
+                    ? null
+                    : notes.Trim()
+           
+            };
+
+            _context.Workplaces.Add(workplace);
+
+            await _context.SaveChangesAsync();
+            RateType defaultRateType = new RateType
+            {
+                WorkplaceId = workplace.Id,
+                Name = "Inne",
+                Rate = 0
+            };
+            _context.RateTypes.Add(defaultRateType);
+            await _context.SaveChangesAsync();
+        }
         public async Task<List<WorkEntry>> GetByDateAsync(
     int workplaceId,
     DateTime date)
@@ -416,7 +448,6 @@ namespace DoctorPraca.Services
         public async Task<List<Workplace>> GetActiveAsync()
         {
             return await _context.Workplaces
-                .Where(x => x.IsActive)
                 .OrderBy(x => x.Name)
                 .ToListAsync();
         }
@@ -457,27 +488,14 @@ namespace DoctorPraca.Services
             existing.Name = workplace.Name.Trim();
             existing.Address = workplace.Address;
             existing.Notes = workplace.Notes;
-            existing.IsActive = workplace.IsActive;
+         
 
             await _context.SaveChangesAsync();
 
             return true;
         }
 
-        // Dezaktywuj miejsce pracy
-        public async Task<bool> DeactivateAsync(int id)
-        {
-            var workplace = await GetByIdAsync(id);
-
-            if (workplace == null)
-                return false;
-
-            workplace.IsActive = false;
-
-            await _context.SaveChangesAsync();
-
-            return true;
-        }
+       
 
         public async Task<bool> DeleteAsync(int id)
         {
@@ -506,16 +524,24 @@ namespace DoctorPraca.Services
 
             return true;
         }
-
-        // Aktywuj ponownie
-        public async Task<bool> ActivateAsync(int id)
+        public async Task<bool> DeleteAllAsync(int id)
         {
-            var workplace = await GetByIdAsync(id);
+            var workplace = await _context.Workplaces
+                .Include(x => x.RateTypes)
+                .Include(x => x.WorkEntries)
+                .FirstOrDefaultAsync(x => x.Id == id);
 
             if (workplace == null)
                 return false;
 
-            workplace.IsActive = true;
+            // Usuń wpisy pracy
+            _context.WorkEntries.RemoveRange(workplace.WorkEntries);
+
+            // Usuń rodzaje stawek
+            _context.RateTypes.RemoveRange(workplace.RateTypes);
+
+            // Usuń przychodnię
+            _context.Workplaces.Remove(workplace);
 
             await _context.SaveChangesAsync();
 
@@ -525,8 +551,7 @@ namespace DoctorPraca.Services
         internal async Task<IEnumerable<RateType>> GetActiveRateTypesAsync(int id)
         {
             var rateTypes = await _context.RateTypes
-     .Where(x => x.WorkplaceId == id &&
-                 x.IsActive)
+     .Where(x => x.WorkplaceId == id)
      .OrderBy(x => x.Id)
      .AsNoTracking()
      .ToListAsync();
@@ -554,8 +579,7 @@ namespace DoctorPraca.Services
             var rateType = await _context.RateTypes
                 .FirstOrDefaultAsync(x =>
                     x.Id == rateTypeId &&
-                    x.WorkplaceId == workplaceId &&
-                    x.IsActive);
+                    x.WorkplaceId == workplaceId);
 
             if (rateType == null)
                 throw new InvalidOperationException("Nie znaleziono aktywnego rodzaju pracy.");

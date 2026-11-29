@@ -36,7 +36,7 @@
 
             <Button Content="+ Dodaj przychodnię"
         DockPanel.Dock="Right"
-        Width="170" />
+        Width="170" Click="Button_Click_1" />
          
             <Button Content="Open localdata"
         DockPanel.Dock="Right"
@@ -73,10 +73,20 @@
                                     Binding="{Binding Notes}"
                                     Width="2*"/>
 
-                <DataGridCheckBoxColumn Header="Aktywna"
-                                        Binding="{Binding IsActive}"
-                                        Width="100"/>
-
+                <DataGridTemplateColumn Header="Akcje" Width="85">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Usuń"
+                    Width="60"
+                    Height="30"
+                    Background="#FDECEC"
+                    Foreground="#D93025"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="UsunPrzychodnie_Click"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
             </DataGrid.Columns>
         </DataGrid>
 

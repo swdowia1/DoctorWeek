@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DoctorPraca.VM
+namespace DoctorPraca.VMclass
 {
     public class TimeOption : INotifyPropertyChanged
     {

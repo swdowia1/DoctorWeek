@@ -15,8 +15,7 @@
         // Stawka za jednostkę grosze
         public int Rate { get; set; }
 
-        // Czy pozycja jest aktywna
-        public bool IsActive { get; set; } = true;
+      
 
         // Nawigacja EF Core
     
