@@ -186,6 +186,16 @@ namespace DoctorPraca.VM
             window.ShowDialog();
         }
 
+        private void btnAddPayment_Click(object sender, RoutedEventArgs e)
+        {
+            var window = new RateTypesWindow(_Service, _workplace)
+            {
+                Owner = this
+            };
+
+            window.ShowDialog();
+        }
+
         // ==========================================
         // DODAWANIE PRACY
         // ==========================================

@@ -2,6 +2,7 @@
 using DoctorPraca.VMclass;
 using Microsoft.EntityFrameworkCore;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -690,6 +691,44 @@ namespace DoctorPraca.Services
                 .FirstOrDefaultAsync(x => x.Id == id);
             _context.WorkEntries.Remove(workEntry);
             await _context.SaveChangesAsync();
+        }
+
+        internal async Task AddRateTypeAsync(RateType rateType)
+        {
+            await _context.RateTypes.AddAsync(rateType);
+            await _context.SaveChangesAsync();
+        }
+
+        internal async Task DeleteRateTypeAsync(int id)
+        {
+            var rateType = await _context.RateTypes
+                .Include(x => x.WorkEntries)
+                .FirstOrDefaultAsync(x => x.Id == id);
+
+            if (rateType == null)
+                return;
+
+            // Usuń wszystkie powiązane wpisy pracy
+            _context.WorkEntries.RemoveRange(rateType.WorkEntries);
+
+            // Usuń typ płatności
+            _context.RateTypes.Remove(rateType);
+
+            await _context.SaveChangesAsync();
+        }
+
+        internal async Task UpdateRateTypeAsync(RateType rateType)
+        {
+            throw new NotImplementedException();
+        }
+
+        internal async Task<IEnumerable<RateType>> GetRateTypesAsync(int id)
+        {
+           return await _context.RateTypes
+                .Where(x => x.WorkplaceId == id &&x.Rate>0)
+                .OrderBy(x => x.Id)
+                .AsNoTracking()
+                .ToListAsync(); 
         }
     }
 }
