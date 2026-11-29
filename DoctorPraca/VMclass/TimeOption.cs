@@ -13,7 +13,7 @@ namespace DoctorPraca.VMclass
         private bool _isHovered;
         private bool _isSelected;
 
-        public int Minutes { get; set; }
+        public decimal Ilosc { get; set; }
         public string Label { get; set; } = string.Empty;
 
         public bool IsHovered

@@ -5,8 +5,8 @@
         public int Id { get; set; }
         public string WorkType { get; set; } = "";
 
-        public int Quantity { get; set; }
-        public string QuantityFormatted => $"{Quantity / 60:D2}:{Quantity % 60:D2}";
+        public decimal Quantity { get; set; }
+        public string QuantityFormatted => $"{Quantity}";
 
         public decimal HistoricalRate { get; set; }
 

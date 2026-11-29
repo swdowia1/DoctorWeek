@@ -56,9 +56,9 @@ namespace DoctorPraca.Migrations
                     b.Property<string>("Notes")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("Quantity")
+                    b.Property<decimal>("Quantity")
                         .HasPrecision(18, 2)
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("RateSnapshot")
                         .HasPrecision(18, 2)

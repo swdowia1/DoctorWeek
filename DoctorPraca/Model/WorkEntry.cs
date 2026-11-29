@@ -11,7 +11,7 @@ public Workplace Workplace { get; set; } = null!;
         public DateTime Date { get; set; }
 
         
-        public int Quantity { get; set; } = 1;
+        public decimal Quantity { get; set; } = 1;
 
       
         public int RateSnapshot { get; set; }

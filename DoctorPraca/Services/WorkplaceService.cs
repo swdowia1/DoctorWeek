@@ -107,7 +107,7 @@ namespace DoctorPraca.Services
             string Money(decimal value)
                 => value.ToString("C2", culture);
 
-            string RateMoney(int grosze)
+            string RateMoney(decimal grosze)
                 => Money(grosze / 100m);
 
            
@@ -371,7 +371,7 @@ namespace DoctorPraca.Services
                 </thead>
                 <tbody>
                 """);
-                    int subtotalCents = 0;
+                    decimal subtotalCents = 0;
                     foreach (var entry in day)
                     {
                         string rateName = entry.RateType?.Name ?? "Brak typu";
@@ -578,7 +578,7 @@ namespace DoctorPraca.Services
             int workplaceId,
             DateTime date,
             int rateTypeId,
-            int minutes)
+            decimal minutes)
         {
             if (minutes <= 0)
                 throw new ArgumentException("Czas pracy musi być większy od zera.");
@@ -618,7 +618,7 @@ namespace DoctorPraca.Services
            int workplaceId,
            DateTime date,
            string notes,
-           int minutes,
+           decimal minutes,
            int rate)
         {
             if (minutes <= 0)

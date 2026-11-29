@@ -84,7 +84,7 @@ namespace DoctorPraca.VM
                 Quantity = x.Quantity,
                 HistoricalRate = x.RateSnapshot / 100m,
                 Description = x.Notes ?? x.RateType?.Name ?? "",
-                Amount = x.Quantity*(x.RateSnapshot / 100m)/60m,
+                Amount = x.Quantity*(x.RateSnapshot / 100m),
             
             }).ToList();
 
@@ -180,9 +180,7 @@ namespace DoctorPraca.VM
             DateTime dateTo = dateFrom.AddMonths(1).AddDays(-1);
             var window = new WorkplaceReportWindow(
     _Service,
-    _workplace.Id,
-    dateFrom,
-    dateTo);
+    _workplace);
 
             window.Owner = this;
             window.ShowDialog();

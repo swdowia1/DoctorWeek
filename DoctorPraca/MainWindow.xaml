@@ -38,10 +38,7 @@
         DockPanel.Dock="Right"
         Width="170" Click="Button_Click_1" />
          
-            <Button Content="Open localdata"
-        DockPanel.Dock="Right"
-        Width="170"
-        Click="Button_Click"/>
+            
         </DockPanel>
 
         <!-- Lista przychodni -->

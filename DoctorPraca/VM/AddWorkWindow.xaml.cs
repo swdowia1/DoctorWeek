@@ -105,12 +105,12 @@ namespace DoctorPraca.VM
         {
             var options = new List<TimeOption>();
 
-            for (int minutes = 30; minutes <= 600; minutes += 30)
+            for (decimal minutes = 0.5m; minutes <= 10; minutes += 0.5m)
             {
                 options.Add(new TimeOption
                 {
-                    Minutes = minutes,
-                    Label = FormatTime(minutes)
+                    Ilosc = minutes,
+                    Label = minutes.ToString()
                 });
             }
 
@@ -152,7 +152,7 @@ namespace DoctorPraca.VM
                     _workplace.Id,
                     _date,
                     rateType.Id,
-                    selected.Minutes);
+                    selected.Ilosc);
 
                 DialogResult = true;
                 Close();
@@ -186,7 +186,7 @@ namespace DoctorPraca.VM
                 await _workplaceService.AddWorkOther(
                     _workplace.Id,
                     _date, description,
-                    selected.Minutes,
+                    selected.Ilosc,
                    
                     amount);
 
@@ -217,7 +217,7 @@ namespace DoctorPraca.VM
                 return;
 
             foreach (var option in otherWork.TimeOptions)
-                option.IsHovered = option.Minutes <= hovered.Minutes;
+                option.IsHovered = option.Ilosc <= hovered.Ilosc;
         }
 
         private async void OtherDurationButton_MouseLeave(
@@ -243,7 +243,7 @@ namespace DoctorPraca.VM
                 return;
 
             foreach (var option in rateType.TimeOptions)
-                option.IsHovered = option.Minutes <= hovered.Minutes;
+                option.IsHovered = option.Ilosc <= hovered.Ilosc;
         }
 
         private void DurationButton_MouseLeave(

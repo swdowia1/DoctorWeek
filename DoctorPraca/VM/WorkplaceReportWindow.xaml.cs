@@ -26,25 +26,36 @@ namespace DoctorPraca.VM
     {
         private readonly WorkplaceService _workplaceService;
 
-        private readonly int _workplaceId;
+        private readonly Workplace _workplace;
         private readonly DateTime _dateFrom;
         private readonly DateTime _dateTo;
 
         public WorkplaceReportWindow(
             WorkplaceService workplaceService,
-            int workplaceId,
-            DateTime dateFrom,
-            DateTime dateTo)
+           Workplace workplace,
+            DateTime? dateFrom=null,
+            DateTime? dateTo = null)
         {
             CultureInfo.CurrentCulture = new CultureInfo("pl-PL");
             CultureInfo.CurrentUICulture = new CultureInfo("pl-PL");
             InitializeComponent();
 
             _workplaceService = workplaceService;
-            _workplaceId = workplaceId;
-            _dateFrom = dateFrom.Date;
-            _dateTo = dateTo.Date;
+           _workplace = workplace;
+            if (dateFrom == null)
+            {
+               dateFrom = new DateTime(
+                DateTime.Now.Year,
+                DateTime.Now.Month,
+                1);
+                dateTo = dateFrom.Value.AddMonths(1).AddDays(-1);
+            }
+            _dateFrom = dateFrom.Value.Date;
+            _dateTo = dateTo.Value.Date;
+            TitleText.Text = workplace.Name;
 
+            DateRangeText.Text =
+                $"Raport za okres: {_dateFrom:dd.MM.yyyy} – {_dateTo:dd.MM.yyyy}";
             Loaded += WorkplaceReportWindow_Loaded;
         }
 
@@ -61,7 +72,7 @@ namespace DoctorPraca.VM
             {
                 // Pobranie wpisów z serwisu
                 var entries = await _workplaceService.GetWorkEntriesAsync(
-                    _workplaceId,
+                    _workplace.Id,
                     _dateFrom,
                     _dateTo);
 
@@ -81,9 +92,7 @@ namespace DoctorPraca.VM
                             WorkType = x.RateType?.Name ?? "Inne",
 
                             // Ilość przechowywana w minutach
-                            Time = TimeSpan
-                                .FromMinutes(x.Quantity)
-                                .ToString(@"hh\:mm"),
+                            Quantity = x.Quantity,
 
                             // Stawka historyczna przechowywana w groszach
                             HistoricalRate = x.RateSnapshot / 100m,
