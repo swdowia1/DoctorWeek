@@ -117,20 +117,7 @@ namespace DoctorPraca.VM
             return options;
         }
 
-        private static string FormatTime(int minutes)
-        {
-            int hours = minutes / 60;
-            int remainingMinutes = minutes % 60;
-
-            if (hours == 0)
-                return $"{remainingMinutes} min";
-
-            if (remainingMinutes == 0)
-                return $"{hours} h";
-
-            return $"{hours} h {remainingMinutes} min";
-        }
-
+       
         // =========================================
         // ZWYKŁE RODZAJE PRACY
         // =========================================
