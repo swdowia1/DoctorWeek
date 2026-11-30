@@ -134,126 +134,13 @@ Cursor="Hand" Click="Button_Click"
                         VerticalAlignment="Bottom"/>
 
                 <!-- LISTA -->
-                <ScrollViewer Grid.Row="1"
+                <!--<ScrollViewer Grid.Row="1"
                               VerticalScrollBarVisibility="Auto"
-                              HorizontalScrollBarVisibility="Auto">
+                              HorizontalScrollBarVisibility="Auto">-->
 
                     <StackPanel>
 
-                        <!-- ================================= -->
-                        <!-- INNE - WŁASNE ROZLICZENIE        -->
-                        <!-- ================================= -->
-
-                        <Border Background="#F5F8FC"
-                                BorderBrush="#2878D0"
-                                BorderThickness="1"
-                                CornerRadius="6"
-                                Padding="12"
-                                Margin="0,5,0,15"
-                                DataContext="{Binding OtherWork,
-                                    RelativeSource={RelativeSource AncestorType=Window}}">
-
-                            <Grid>
-
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="150"/>
-                                    <ColumnDefinition Width="90"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-
-                                <!-- NAZWA -->
-                                <StackPanel Grid.Column="0">
-                                    <TextBlock Text="Inne"
-                                               FontSize="14"
-                                               FontWeight="Bold"
-                                               Foreground="#2878D0"/>
-
-                                    <TextBlock Text="Własne rozliczenie"
-                                               FontSize="11"
-                                               Foreground="#718096"
-                                               Margin="0,4,0,0"/>
-                                </StackPanel>
-
-                                <!-- KWOTA -->
-                                <StackPanel Grid.Column="1"
-                                            Margin="0,0,5,0">
-
-                                    <TextBlock Text="Kwota (zł)"
-                                               FontSize="11"
-                                               Foreground="#718096"
-                                               Margin="0,0,0,5"/>
-
-                                    <TextBox Text="{Binding Amount,
-                                                UpdateSourceTrigger=PropertyChanged}"
-                                             Height="34"
-                                             Padding="5"
-                                             FontSize="13"
-                                             BorderBrush="#DCE3EB"
-                                             VerticalContentAlignment="Center"/>
-
-                                </StackPanel>
-
-                                <!-- OPIS I CZAS -->
-                                <StackPanel Grid.Column="2">
-
-                                    <TextBlock Text="Opis"
-                                               FontSize="11"
-                                               Foreground="#718096"
-                                               Margin="2,0,0,5"/>
-
-                                    <TextBox Text="{Binding Description,
-                                                UpdateSourceTrigger=PropertyChanged}"
-                                             Height="34"
-                                             Padding="8,5"
-                                             FontSize="13"
-                                             BorderBrush="#DCE3EB"
-                                             VerticalContentAlignment="Center"
-                                             Margin="2,0,2,8"
-                                             ToolTip="Wpisz opis wykonanej pracy"/>
-
-                                    <TextBlock Text="Czas pracy"
-                                               FontSize="11"
-                                               Foreground="#718096"
-                                               Margin="2,0,0,3"/>
-
-                                    <ItemsControl ItemsSource="{Binding TimeOptions}">
-
-                                        <ItemsControl.ItemsPanel>
-                                            <ItemsPanelTemplate>
-                                                <WrapPanel/>
-                                            </ItemsPanelTemplate>
-                                        </ItemsControl.ItemsPanel>
-
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate>
-
-                                                <Button Content="{Binding Label}"
-                                                        Tag="{Binding DataContext,
-                                                            RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                                        Style="{StaticResource TimeButton}"
-                                                        MouseEnter="OtherDurationButton_MouseEnter"
-                                                        MouseLeave="OtherDurationButton_MouseLeave"
-                                                        Click="OtherDurationButton_Click"/>
-
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-
-                                    </ItemsControl>
-
-                                    <TextBlock Text="{Binding SelectedTimeLabel}"
-                                               FontSize="11"
-                                               Foreground="#2878D0"
-                                               Margin="3,6,0,0"/>
-
-                                </StackPanel>
-
-                            </Grid>
-
-                        </Border>
-
-                        <!-- ================================= -->
-                        <!-- ZWYKŁE RODZAJE PRACY             -->
-                        <!-- ================================= -->
+                      
 
                         <ItemsControl x:Name="RateTypesItemsControl">
 
@@ -333,10 +220,66 @@ Cursor="Hand" Click="Button_Click"
                             </ItemsControl.ItemTemplate>
 
                         </ItemsControl>
+                    <!-- PRACE INDYWIDUALNE -->
+                    <Border Background="#FFF9E8"
+        BorderBrush="#F0DFAE"
+        BorderThickness="1"
+        CornerRadius="8"
+        Padding="15"
+        Margin="0,20,0,0">
 
-                    </StackPanel>
+                        <StackPanel>
 
-                </ScrollViewer>
+                            <TextBlock Text="Praca indywidualna"
+                   FontSize="15"
+                   FontWeight="SemiBold"
+                   Foreground="#26364A"
+                   Margin="0,0,0,12"/>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="110"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- NAZWA -->
+                                <TextBox x:Name="IndividualWorkNameTextBox"
+                     Grid.Column="0"
+                     Height="36"
+                     FontSize="13"
+                     Padding="8"
+                     VerticalContentAlignment="Center"
+                     Margin="0,0,8,0"
+                     ToolTip="Nazwa pracy"/>
+
+                                <!-- KWOTA -->
+                                <TextBox x:Name="IndividualWorkAmountTextBox"
+                     Grid.Column="1"
+                     Height="36"
+                     FontSize="13"
+                     Padding="8"
+                     VerticalContentAlignment="Center"
+                     Margin="0,0,8,0"
+                     ToolTip="Kwota w zł"/>
+
+                                <!-- DODAJ -->
+                                <Button Grid.Column="2"
+                    Content="Dodaj"
+                    Height="36"
+                    Padding="18,5"
+                  
+                    Style="{StaticResource PrimaryButton}" Click="Button_Click_1"/>
+
+                            </Grid>
+
+                        </StackPanel>
+
+                    </Border>
+
+                </StackPanel>
+
+                <!--</ScrollViewer>-->
 
             </Grid>
 

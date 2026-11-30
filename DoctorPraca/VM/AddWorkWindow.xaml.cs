@@ -27,7 +27,7 @@ namespace DoctorPraca.VM
 
         public ObservableCollection<RateTypeItem> RateTypes { get; } = new();
 
-        public OtherWorkItem OtherWork { get; } = new();
+       
 
         public AddWorkWindow(
             Workplace workplace,
@@ -41,7 +41,7 @@ namespace DoctorPraca.VM
             _workplaceService = workplaceService;
 
             // Czas dla sekcji Inne
-            OtherWork.TimeOptions = CreateTimeOptions();
+          
 
             // Powiązanie listy z XAML
             RateTypesItemsControl.ItemsSource = RateTypes;
@@ -153,67 +153,11 @@ namespace DoctorPraca.VM
                     MessageBoxImage.Error);
             }
         }
-        private async void OtherDurationButton_Click(
-           object sender,
-           RoutedEventArgs e)
-        {
-            if (sender is not Button button ||
-                button.DataContext is not TimeOption selected)
-                return;
+      
 
-            if (button.Tag is not OtherWorkItem otherWork)
-                return;
+       
 
-            try
-            {
-               
-    int amount = OtherWork.Amount;
-                string description = OtherWork.Description;
-
-                await _workplaceService.AddWorkOther(
-                    _workplace.Id,
-                    _date, description,
-                    selected.Ilosc,
-                   
-                    amount);
-
-                DialogResult = true;
-                Close();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(
-                    $"Nie udało się zapisać pracy:\n{ex.Message}",
-                    "Błąd",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
-            }
-        }
-
-        // =========================================
-        // INNE - WYBÓR CZASU
-        // =========================================
-
-        private void OtherDurationButton_MouseEnter(
-            object sender,
-            MouseEventArgs e)
-        {
-            if (sender is not Button button ||
-                button.DataContext is not TimeOption hovered ||
-                button.Tag is not OtherWorkItem otherWork)
-                return;
-
-            foreach (var option in otherWork.TimeOptions)
-                option.IsHovered = option.Ilosc <= hovered.Ilosc;
-        }
-
-        private async void OtherDurationButton_MouseLeave(
-            object sender,
-            MouseEventArgs e)
-        {
-            foreach (var option in OtherWork.TimeOptions)
-                option.IsHovered = false;
-        }
+        
 
        
         // =========================================
@@ -260,6 +204,32 @@ namespace DoctorPraca.VM
         {
             AppCloseService.ConfirmCloseApplication();
         }
+
+        private async void Button_Click_1(object sender, RoutedEventArgs e)
+        {
+            string name = IndividualWorkNameTextBox.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                DialogService.ShowWarning("Podaj nazwę pracy.");
+                return;
+            }
+
+            if (!decimal.TryParse(
+                IndividualWorkAmountTextBox.Text.Replace(',', '.'),
+                System.Globalization.NumberStyles.Any,
+                System.Globalization.CultureInfo.InvariantCulture,
+                out decimal amount) || amount <= 0)
+            {
+                DialogService.ShowWarning("Podaj prawidłową kwotę.");
+                return;
+            }
+           await _workplaceService.AddWorkOther(_workplace.Id, _date, name, 1, (int)(amount));
+            DialogResult = true;
+            Close();
+        }
+
+        
     }
 
 }

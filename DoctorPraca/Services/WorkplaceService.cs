@@ -667,16 +667,19 @@ namespace DoctorPraca.Services
             if (!workplaceExists)
                 throw new InvalidOperationException("Nie znaleziono przychodni.");
 
-            
+            var raretype = await _context.RateTypes
+                .FirstOrDefaultAsync(x =>
+                    x.Rate==0 &&
+                    x.WorkplaceId == workplaceId);
 
             // Utwórz wpis pracy.
             var workEntry = new WorkEntry
             {
                 WorkplaceId = workplaceId,
-                RateTypeId = 1,
+                RateTypeId = raretype.Id,
                 Date = date.Date,
                 Quantity = minutes,
-                RateSnapshot = rate*100,
+                RateSnapshot = rate,
                 Notes =notes
             };
 
