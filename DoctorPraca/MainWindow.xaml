@@ -184,7 +184,7 @@
                                     <Button Grid.Column="1"
                                             Content="Usuń"
                                             Tag="{Binding Id}"
-                                            Width="55"
+                                            Width="65"
                                             Height="28"
                                             Background="#FDECEC"
                                             Foreground="#D93025"
