@@ -1,4 +1,4 @@
-﻿using DoctorPraca.Dialogs;
+﻿ using DoctorPraca.Dialogs;
 using DoctorPraca.Model;
 using DoctorPraca.Services;
 using DoctorPraca.VMclass;
@@ -95,7 +95,7 @@ namespace DoctorPraca.VM
                             Quantity = x.Quantity,
 
                             // Stawka historyczna przechowywana w groszach
-                            HistoricalRate = x.RateSnapshot / 100m,
+                            HistoricalRate = x.RateSnapshot,
 
                             Description = x.Notes ?? "",
 

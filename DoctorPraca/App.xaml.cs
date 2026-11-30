@@ -23,7 +23,7 @@ namespace DoctorPraca
             base.OnStartup(e);
 
             #region wywal
-            //using HttpClient client = await NewMethod();
+           
 
 
             #endregion
@@ -44,12 +44,11 @@ namespace DoctorPraca
 
             var context = new AppDbContext(options);
 
-            // Aktualizacja struktury bazy zgodnie z migracjami
-            // Całkowite usunięcie bazy
+           
             //todo nowa baza przy pierwszym uruchomieniu
-            await context.Database.EnsureDeletedAsync();
-            context.Database.Migrate();
-            await SeedData.InitializeAsync(context);
+            //await context.Database.EnsureDeletedAsync();
+            //context.Database.Migrate();
+            //await SeedData.InitializeAsync(context);
 
 
 
@@ -62,20 +61,7 @@ namespace DoctorPraca
             window.Show();
         }
 
-        private static async Task<HttpClient> NewMethod()
-        {
-            string nip = "5212953687";
-            string date = DateTime.Today.ToString("yyyy-MM-dd");
-
-            string url =
-                $"https://wykazpodatnikowvat.mf.gov.pl/api/search/nip/{nip}?date={date}";
-            var client = new HttpClient();
-
-            var response = await client.GetAsync(url);
-
-            string json = await response.Content.ReadAsStringAsync();
-            return client;
-        }
+        
     }
 
 }

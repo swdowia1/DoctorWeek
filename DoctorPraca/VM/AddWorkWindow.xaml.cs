@@ -81,7 +81,7 @@ namespace DoctorPraca.VM
                         Id = rateType.Id,
                         Name = rateType.Name,
                         Rate = rateType.Rate,
-                        RateDisplay = $"{rateType.Rate / 100m:N2} zł/h",
+                        RateDisplay = $"{rateType.Rate:N2} zł/h",
                         SelectedTimeLabel = "1 h",
                         TimeOptions = CreateTimeOptions()
                     });

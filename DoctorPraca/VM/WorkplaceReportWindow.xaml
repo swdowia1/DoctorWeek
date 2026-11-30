@@ -107,7 +107,7 @@
                                                             Width="1.2*"/>
 
                                         <DataGridTextColumn Header="Czas"
-                                                            Binding="{Binding Time}"
+                                                            Binding="{Binding Quantity}"
                                                             Width="0.6*"/>
 
                                         <DataGridTextColumn Header="Stawka historyczna"

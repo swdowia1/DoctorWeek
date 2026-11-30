@@ -38,6 +38,15 @@
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="Cursor" Value="Hand"/>
         </Style>
+        <Style x:Key="OtherButton" TargetType="Button">
+            <Setter Property="Background" Value="#FFF2B3"/>
+            <Setter Property="Foreground" Value="#5C4B16"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="18,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
 
     </Window.Resources>
 
@@ -82,6 +91,7 @@
             </StackPanel>
             <Button x:Name="btnAddPayment" Content="+ Dodaj płatność"
                     Grid.Column="3"
+                     Style="{StaticResource OtherButton}" 
         Width="145"
         Height="40"
         Margin="5,0" Click="btnAddPayment_Click"
@@ -94,7 +104,7 @@
                  />
             <Button x:Name="btnMonthCurrent" Grid.Column="2"
         Content="+  miesiac aktualny"
-        Style="{StaticResource PrimaryButton}"
+        Style="{StaticResource OtherButton}"
         
         VerticalAlignment="Center" Click="btnMonthCurrent_Click" 
      />

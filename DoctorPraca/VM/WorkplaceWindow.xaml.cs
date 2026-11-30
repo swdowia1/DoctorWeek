@@ -82,9 +82,9 @@ namespace DoctorPraca.VM
                 Id = x.Id,
                 WorkType = x.RateType?.Name ?? "Brak nazwy",
                 Quantity = x.Quantity,
-                HistoricalRate = x.RateSnapshot / 100m,
+                HistoricalRate = x.RateSnapshot,
                 Description = x.Notes ?? x.RateType?.Name ?? "",
-                Amount = x.Quantity*(x.RateSnapshot / 100m),
+                Amount = x.TotalAmount,
             
             }).ToList();
 
