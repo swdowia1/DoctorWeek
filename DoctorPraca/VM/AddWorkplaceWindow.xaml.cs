@@ -19,7 +19,7 @@ namespace DoctorPraca.VM
     public partial class AddWorkplaceWindow : Window
     {
         private readonly WorkplaceService _workplaceService;
-
+        private readonly WlApiService _wlApiService = new();
         public AddWorkplaceWindow(WorkplaceService workplaceService)
         {
             InitializeComponent();
@@ -61,6 +61,34 @@ namespace DoctorPraca.VM
         private void Anuluj_Click(object sender, RoutedEventArgs e)
         {
             DialogResult = false;
+        }
+
+        private async void Button_Click(object sender, RoutedEventArgs e)
+        {
+
+            try
+            {
+                string nip = NipTextBox.Text.Trim();
+
+                var company = await _wlApiService.SearchByNipAsync(nip);
+
+                if (company == null)
+                {
+                    DialogService.ShowWarning("Nie znaleziono firmy.");
+                    return;
+                }
+
+                NameTextBox.Text = company.Name ?? "";
+
+                AddressTextBox.Text =
+                    company.ResidenceAddress
+                    ?? company.WorkingAddress
+                    ?? "";
+            }
+            catch (Exception ex)
+            {
+                DialogService.ShowError(ex.Message);
+            }
         }
     }
 }
