@@ -180,6 +180,11 @@ namespace DoctorPraca.VM
                     $"Nie udało się dodać typu płatności.\n{ex.Message}");
             }
         }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            AppCloseService.ConfirmCloseApplication();
+        }
     }
 }
 

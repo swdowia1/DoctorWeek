@@ -86,6 +86,16 @@
             </Grid.ColumnDefinitions>
 
             <StackPanel>
+                <Button Content="Zamknij wszystko"
+Width="140"
+Height="38"
+            HorizontalAlignment="Right"
+VerticalAlignment="Top"
+Background="#FDECEC"
+Foreground="#D93025"
+BorderThickness="0"
+Cursor="Hand" Click="Button_Click" 
+/>
                 <TextBlock Text="Dodaj pracę"
                            FontSize="26"
                            FontWeight="Bold"
@@ -97,16 +107,7 @@
                            Margin="0,5,0,0"/>
             </StackPanel>
 
-            <Button Grid.Column="1"
-                    Content="✕"
-                    Width="35"
-                    Height="35"
-                    Background="Transparent"
-                    BorderThickness="0"
-                    FontSize="18"
-                    Foreground="#718096"
-                    Cursor="Hand"
-                    Click="Anuluj_Click"/>
+         
 
         </Grid>
 
@@ -125,31 +126,7 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <!-- NAGŁÓWEK KOLUMN -->
-                <Grid Grid.Row="0" Margin="0,0,0,10">
-
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="150"/>
-                        <ColumnDefinition Width="90"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-
-                    <TextBlock Grid.Column="0"
-                               Text="Rodzaj pracy"
-                               FontWeight="SemiBold"
-                               Foreground="#718096"/>
-
-                    <TextBlock Grid.Column="1"
-                               Text="Stawka"
-                               FontWeight="SemiBold"
-                               Foreground="#718096"/>
-
-                    <TextBlock Grid.Column="2"
-                               Text="Czas pracy"
-                               FontWeight="SemiBold"
-                               Foreground="#718096"/>
-
-                </Grid>
+         
 
                 <Border Grid.Row="0"
                         BorderBrush="#DCE3EB"

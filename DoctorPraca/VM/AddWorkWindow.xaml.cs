@@ -255,6 +255,11 @@ namespace DoctorPraca.VM
             DialogResult = false;
             Close();
         }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            AppCloseService.ConfirmCloseApplication();
+        }
     }
 
 }

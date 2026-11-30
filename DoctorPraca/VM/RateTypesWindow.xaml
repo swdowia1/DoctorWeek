@@ -19,7 +19,16 @@
 
         <!-- Nagłówek -->
         <StackPanel Grid.Row="0" Margin="0,0,0,20">
-
+            <Button Content="Zamknij wszystko"
+        Width="140"
+        Height="38"
+                    HorizontalAlignment="Right"
+        VerticalAlignment="Top"
+        Background="#FDECEC"
+        Foreground="#D93025"
+        BorderThickness="0"
+        Cursor="Hand" Click="Button_Click"
+        />
             <TextBlock Text="Typy płatności"
                        FontSize="25"
                        FontWeight="Bold"

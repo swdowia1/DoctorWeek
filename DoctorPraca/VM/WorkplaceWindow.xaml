@@ -167,10 +167,6 @@
                             Style="{StaticResource NavigationButton}"
                             Width="120"
                             Click="NastepnyDzien_Click"/>
-                    <Button x:Name="btnInfo" Content="Info"
-        Style="{StaticResource NavigationButton}"
-        Width="120" Click="btnInfo_Click"
-       />
 
                 </StackPanel>
 
