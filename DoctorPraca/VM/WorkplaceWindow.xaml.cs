@@ -180,7 +180,7 @@ namespace DoctorPraca.VM
             DateTime dateTo = dateFrom.AddMonths(1).AddDays(-1);
             var window = new WorkplaceReportWindow(
     _Service,
-    _workplace);
+    _workplace,DateTime.Now.Year,DateTime.Now.Month);
 
             window.Owner = this;
             window.ShowDialog();

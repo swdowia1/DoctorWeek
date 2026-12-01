@@ -20,16 +20,28 @@
                 Padding="15"
                 Margin="0,0,0,12">
 
-            <StackPanel>
-                <TextBlock x:Name="TitleText"
-                           FontSize="22"
-                           FontWeight="SemiBold"
-                           Foreground="#263445"/>
+            <StackPanel Orientation="Horizontal"
+            VerticalAlignment="Center">
 
-                <TextBlock x:Name="DateRangeText"
-                           FontSize="13"
-                           Foreground="Gray"
-                           Margin="0,5,0,0"/>
+                <StackPanel Margin="0,0,20,0">
+                    <TextBlock x:Name="TitleText"
+                   FontSize="22"
+                   FontWeight="SemiBold"
+                   Foreground="#263445"/>
+
+                    <TextBlock x:Name="DateRangeText"
+                   FontSize="13"
+                   Foreground="Gray"
+                   Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <Button Content="Poprzedni" x:Name="btnPrev"
+            Margin="0,0,8,0"
+            Padding="12,6" Click="btnPrev_Click"/>
+
+                <Button Content="Następny" x:Name="btnNext"
+            Padding="12,6" Click="btnNext_Click"/>
+
             </StackPanel>
         </Border>
 

@@ -27,8 +27,8 @@ namespace DoctorPraca.VM
         private readonly WorkplaceService _workplaceService;
 
         private readonly Workplace _workplace;
-        private readonly DateTime _dateFrom;
-        private readonly DateTime _dateTo;
+        private  DateTime _dateFrom;
+        private  DateTime _dateTo;
 
         public WorkplaceReportWindow(
             WorkplaceService workplaceService,
@@ -59,6 +59,47 @@ namespace DoctorPraca.VM
             Loaded += WorkplaceReportWindow_Loaded;
         }
 
+        public WorkplaceReportWindow(
+           WorkplaceService workplaceService,
+          Workplace workplace,
+           int year,
+           int month)
+        {
+            CultureInfo.CurrentCulture = new CultureInfo("pl-PL");
+            CultureInfo.CurrentUICulture = new CultureInfo("pl-PL");
+            InitializeComponent();
+
+            _workplaceService = workplaceService;
+            _workplace = workplace;
+            _dateFrom = new DateTime(year, month, 1);
+            _dateTo = _dateFrom.AddMonths(1).AddDays(-1);
+
+            TitleText.Text = workplace.Name;
+
+            DateRangeText.Text =
+                $"Raport za okres: {_dateFrom:dd.MM.yyyy} – {_dateTo:dd.MM.yyyy}";
+            Loaded += WorkplaceReportWindow_Loaded;
+        }
+        private void SetMonth(DateTime date)
+        {
+            _dateFrom = new DateTime(date.Year, date.Month, 1);
+            _dateTo = _dateFrom.AddMonths(1).AddDays(-1);
+
+            TitleText.Text = _dateFrom.ToString("MMMM yyyy");
+            DateRangeText.Text = $"{_dateFrom:dd.MM.yyyy} - {_dateTo:dd.MM.yyyy}";
+        }
+
+        private async Task PreviousMonth()
+        {
+            SetMonth(_dateFrom.AddMonths(-1));
+            await LoadReportAsync();
+        }
+
+        private async Task NextMonth()
+        {
+            SetMonth(_dateFrom.AddMonths(1));
+            await LoadReportAsync();
+        }
         private async void WorkplaceReportWindow_Loaded(
             object sender,
             RoutedEventArgs e)
@@ -119,6 +160,17 @@ namespace DoctorPraca.VM
                 DialogService.ShowError(
                     $"Nie udało się pobrać raportu.\n{ex.Message}");
             }
+        }
+
+        private async void btnNext_Click(object sender, RoutedEventArgs e)
+        {
+            await NextMonth();
+       
+        }
+
+        private async void btnPrev_Click(object sender, RoutedEventArgs e)
+        {
+            await PreviousMonth();
         }
     }
 
