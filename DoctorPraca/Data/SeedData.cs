@@ -190,14 +190,14 @@ namespace DoctorPraca.Data
             {
                 Workplace = workplace,
                 Name = "Konsultacja",
-                Rate = 10000
+                Rate = 100
             };
 
             var Zabieg = new RateType
             {
                 Workplace = workplace,
                 Name = "Zabieg",
-                Rate = 20000
+                Rate = 200
             };
 
             var Inne = new RateType
@@ -223,7 +223,7 @@ namespace DoctorPraca.Data
                 RateType = Konsultacja,
                 Date = startDate.AddDays(-12),
                 Quantity = 6,
-                RateSnapshot = 10000,
+                RateSnapshot = 100,
                 Notes = "Konsultacje"
             },
              new()
@@ -232,7 +232,7 @@ namespace DoctorPraca.Data
                 RateType = Konsultacja,
                 Date = startDate.AddDays(-1),
                 Quantity = 6,
-                RateSnapshot = 10000,
+                RateSnapshot = 100,
                 Notes = "Konsultacje"
             },
              new()
@@ -241,7 +241,7 @@ namespace DoctorPraca.Data
                 RateType = Inne,
                 Date = startDate,
                 Quantity = 1,
-                RateSnapshot = 10000,
+                RateSnapshot = 100,
                 Notes = "Kamienie"
             },
 

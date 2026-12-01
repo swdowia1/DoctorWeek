@@ -95,6 +95,7 @@ Cursor="Hand" Click="Button_Click"
                                 <DataTemplate>
 
                                     <Border BorderBrush="#DCE3EB"
+                                           
                                             BorderThickness="0,0,0,1"
                                             Padding="0,15">
 
@@ -109,6 +110,7 @@ Cursor="Hand" Click="Button_Click"
                                             <!-- NAZWA -->
                                             <TextBlock Grid.Column="0"
                                                        Text="{Binding Name}"
+                                                        Background="{Binding ColorBrush}"
                                                        FontSize="14"
                                                        FontWeight="SemiBold"
                                                        Foreground="#26364A"

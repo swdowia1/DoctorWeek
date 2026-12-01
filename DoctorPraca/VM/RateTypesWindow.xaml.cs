@@ -21,6 +21,7 @@ namespace DoctorPraca.VM
     {
         private readonly WorkplaceService _workplaceService;
         private readonly Workplace _workplace;
+        private string _selectedColorHex = "#2878D0";
 
         public RateTypesWindow(
             WorkplaceService workplaceService,
@@ -35,7 +36,14 @@ namespace DoctorPraca.VM
 
             Loaded += RateTypesWindow_Loaded;
         }
-
+        private void Color_Checked(object sender, RoutedEventArgs e)
+        {
+            if (sender is RadioButton radioButton &&
+                radioButton.Tag is string color)
+            {
+                _selectedColorHex = color;
+            }
+        }
         // ==========================================
         // POBIERANIE LISTY TYPÓW PŁATNOŚCI
         // ==========================================
@@ -140,6 +148,7 @@ namespace DoctorPraca.VM
             RoutedEventArgs e)
         {
             string name = txtNewName.Text.Trim();
+            string ColorHex = _selectedColorHex;
 
             if (string.IsNullOrWhiteSpace(name))
             {
@@ -162,7 +171,8 @@ namespace DoctorPraca.VM
                 {
                     WorkplaceId = _workplace.Id,
                     Name = name,
-                    Rate = rate
+                    Rate = rate,
+                    ColorHex = ColorHex
                 };
 
                 await _workplaceService.AddRateTypeAsync(rateType);

@@ -81,6 +81,7 @@ namespace DoctorPraca.VM
                         Id = rateType.Id,
                         Name = rateType.Name,
                         Rate = rateType.Rate,
+                        ColorHex = rateType.ColorHex,
                         RateDisplay = $"{rateType.Rate:N2} zł/h",
                         SelectedTimeLabel = "1 h",
                         TimeOptions = CreateTimeOptions()

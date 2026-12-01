@@ -44,7 +44,7 @@ namespace DoctorPraca
 
             var context = new AppDbContext(options);
 
-           
+
             //todo nowa baza przy pierwszym uruchomieniu
             //await context.Database.EnsureDeletedAsync();
             //context.Database.Migrate();

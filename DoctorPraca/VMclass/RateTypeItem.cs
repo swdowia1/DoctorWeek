@@ -1,4 +1,6 @@
-﻿namespace DoctorPraca.VMclass
+﻿using System.Windows.Media;
+
+namespace DoctorPraca.VMclass
 {
     public class RateTypeItem
     {
@@ -11,7 +13,11 @@
         public string RateDisplay { get; set; } = string.Empty;
 
 
+        public string ColorHex { get; set; } = "#2878D0";
 
+        public SolidColorBrush ColorBrush =>
+            new SolidColorBrush(
+                (Color)ColorConverter.ConvertFromString(ColorHex)!);
 
 
 

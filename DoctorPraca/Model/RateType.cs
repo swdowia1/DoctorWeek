@@ -1,4 +1,6 @@
-﻿namespace DoctorPraca.Model
+﻿using System.Windows.Media;
+
+namespace DoctorPraca.Model
 {
     public class RateType
     {
@@ -15,11 +17,11 @@
         // Stawka za jednostkę grosze
         public int Rate { get; set; }
 
-      
+        public string ColorHex { get; set; } = "#2878D0";
 
-        // Nawigacja EF Core
-    
-
+        public SolidColorBrush ColorBrush =>
+    new SolidColorBrush(
+        (Color)ColorConverter.ConvertFromString(ColorHex));
         public ICollection<WorkEntry> WorkEntries { get; set; }
             = new List<WorkEntry>();
     }
