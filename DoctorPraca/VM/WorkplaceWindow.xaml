@@ -13,42 +13,7 @@
         WindowStartupLocation="CenterScreen"
         Background="#F5F7FA">
 
-    <Window.Resources>
-
-        <SolidColorBrush x:Key="PrimaryBrush" Color="#2878D0"/>
-        <SolidColorBrush x:Key="TextBrush" Color="#26364A"/>
-        <SolidColorBrush x:Key="BorderBrush" Color="#DCE3EB"/>
-
-        <Style x:Key="PrimaryButton" TargetType="Button">
-            <Setter Property="Background" Value="#2878D0"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Padding" Value="18,10"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Cursor" Value="Hand"/>
-        </Style>
-
-        <Style x:Key="NavigationButton" TargetType="Button">
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="Foreground" Value="#26364A"/>
-            <Setter Property="BorderBrush" Value="#DCE3EB"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="22,10"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Cursor" Value="Hand"/>
-        </Style>
-        <Style x:Key="OtherButton" TargetType="Button">
-            <Setter Property="Background" Value="#FFF2B3"/>
-            <Setter Property="Foreground" Value="#5C4B16"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Padding" Value="18,10"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Cursor" Value="Hand"/>
-        </Style>
-
-    </Window.Resources>
+   
 
     <Grid Margin="25">
 

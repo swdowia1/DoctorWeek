@@ -13,61 +13,7 @@
         ResizeMode="CanResize"
         Background="#F5F7FA">
 
-    <Window.Resources>
-
-        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
-
-        <SolidColorBrush x:Key="PrimaryBrush" Color="#2878D0"/>
-        <SolidColorBrush x:Key="TextBrush" Color="#26364A"/>
-        <SolidColorBrush x:Key="BorderBrush" Color="#DCE3EB"/>
-        <SolidColorBrush x:Key="SelectedBrush" Color="#2878D0"/>
-        <SolidColorBrush x:Key="NormalBrush" Color="#FFFFFF"/>
-
-        <!-- PRZYCISK CZASU -->
-        <Style x:Key="TimeButton" TargetType="Button">
-            <Setter Property="Width" Value="55"/>
-            <Setter Property="Height" Value="34"/>
-            <Setter Property="Margin" Value="2"/>
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="Foreground" Value="#26364A"/>
-            <Setter Property="BorderBrush" Value="#DCE3EB"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="FontSize" Value="11"/>
-            <Setter Property="FontWeight" Value="Medium"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Padding" Value="2"/>
-
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding IsHovered}" Value="True">
-                    <Setter Property="Background" Value="#2878D0"/>
-                    <Setter Property="Foreground" Value="White"/>
-                    <Setter Property="BorderBrush" Value="#2878D0"/>
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-
-        <!-- PRZYCISK GŁÓWNY -->
-        <Style x:Key="PrimaryButton" TargetType="Button">
-            <Setter Property="Background" Value="#2878D0"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Padding" Value="22,10"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Cursor" Value="Hand"/>
-        </Style>
-
-        <!-- PRZYCISK ANULUJ -->
-        <Style x:Key="CancelButton" TargetType="Button">
-            <Setter Property="Background" Value="#E8EDF4"/>
-            <Setter Property="Foreground" Value="#26364A"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Padding" Value="22,10"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Cursor" Value="Hand"/>
-        </Style>
-
-    </Window.Resources>
+   
 
     <Grid Margin="22">
 
