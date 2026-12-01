@@ -153,10 +153,7 @@
                     <TextBox x:Name="txtNewName"
                              Grid.Column="0"
                              Height="40"
-                             FontSize="14"
-                             Padding="10,8"
-                             Margin="0,0,10,0"
-                             VerticalContentAlignment="Center"
+                             
                              ToolTip="Nazwa typu płatności"/>
 
                     <!-- Kwota -->

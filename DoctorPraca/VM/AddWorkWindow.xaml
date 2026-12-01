@@ -247,21 +247,13 @@ Cursor="Hand" Click="Button_Click"
                                 <TextBox x:Name="IndividualWorkNameTextBox"
                      Grid.Column="0"
                      Height="36"
-                     FontSize="13"
-                     Padding="8"
-                     VerticalContentAlignment="Center"
-                     Margin="0,0,8,0"
-                     ToolTip="Nazwa pracy"/>
+                      ToolTip="Nazwa pracy"/>
 
                                 <!-- KWOTA -->
                                 <TextBox x:Name="IndividualWorkAmountTextBox"
                      Grid.Column="1"
                      Height="36"
-                     FontSize="13"
-                     Padding="8"
-                     VerticalContentAlignment="Center"
-                     Margin="0,0,8,0"
-                     ToolTip="Kwota w zł"/>
+                    />
 
                                 <!-- DODAJ -->
                                 <Button Grid.Column="2"

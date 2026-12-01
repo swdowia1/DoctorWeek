@@ -1,0 +1,32 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Kolor główny -->
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#2878D0"/>
+    <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#1E65B5"/>
+
+    <!-- Teksty -->
+    <SolidColorBrush x:Key="TextBrush" Color="#26364A"/>
+    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#718096"/>
+
+    <!-- Tła -->
+    <SolidColorBrush x:Key="WindowBrush" Color="#F5F7FA"/>
+    <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="SelectedBrush" Color="#2878D0"/>
+    <SolidColorBrush x:Key="NormalBrush" Color="#FFFFFF"/>
+
+    <!-- Obramowania -->
+    <SolidColorBrush x:Key="BorderBrush" Color="#DCE3EB"/>
+
+    <!-- Statusy -->
+    <SolidColorBrush x:Key="SuccessBrush" Color="#218447"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="#E5A000"/>
+    <SolidColorBrush x:Key="DangerBrush" Color="#D93025"/>
+
+    <!-- Inne -->
+    <SolidColorBrush x:Key="OtherBrush" Color="#FFF2B3"/>
+    <SolidColorBrush x:Key="OtherTextBrush" Color="#5C4B16"/>
+    <SolidColorBrush x:Key="CancelBrush" Color="#E8EDF4"/>
+
+</ResourceDictionary>
