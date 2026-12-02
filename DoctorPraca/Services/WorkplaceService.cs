@@ -9,6 +9,7 @@ using System.Linq;
 using System.Net;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace DoctorPraca.Services
 {
@@ -22,6 +23,73 @@ namespace DoctorPraca.Services
         }
 
         #region placowka
+
+        public async Task ExportToXmlAsync(string filePath)
+        {
+            var workplaces = await _context.Workplaces
+                .AsNoTracking()
+                .ToListAsync();
+
+            var rateTypes = await _context.RateTypes
+                .AsNoTracking()
+                .ToListAsync();
+
+            var workEntries = await _context.WorkEntries
+                .AsNoTracking()
+                .ToListAsync();
+
+            var xml = new XDocument(
+                new XDeclaration("1.0", "utf-8", null),
+
+                new XElement("DoctorPracaBackup",
+                    new XAttribute("Version", "1.0"),
+                    new XAttribute("CreatedAt", DateTime.Now.ToString("O")),
+
+                    new XElement("Workplaces",
+                        workplaces.Select(x =>
+                            new XElement("Workplace",
+                                new XElement("Id", x.Id),
+                                new XElement("Name", x.Name),
+                                new XElement("Address", x.Address),
+                                new XElement("Notes", x.Notes)
+                               
+                            )
+                        )
+                    ),
+
+                    new XElement("RateTypes",
+                        rateTypes.Select(x =>
+                            new XElement("RateType",
+                                new XElement("Id", x.Id),
+                                new XElement("WorkplaceId", x.WorkplaceId),
+                                new XElement("Name", x.Name),
+                                new XElement("Rate", x.Rate)
+                            )
+                        )
+                    ),
+
+                    new XElement("WorkEntries",
+                        workEntries.Select(x =>
+                            new XElement("WorkEntry",
+                                new XElement("Id", x.Id),
+                                new XElement("WorkplaceId", x.WorkplaceId),
+                                new XElement("RateTypeId", x.RateTypeId),
+                                new XElement("Date", x.Date.ToString("O")),
+                                new XElement("Quantity", x.Quantity),
+                                new XElement("RateSnapshot", x.RateSnapshot),
+                                new XElement("TotalAmount",
+                                    x.TotalAmount.ToString(CultureInfo.InvariantCulture)),
+                                new XElement("Notes", x.Notes),
+                                new XElement("CreatedAt", x.CreatedAt.ToString("O"))
+                            )
+                        )
+                    )
+                )
+            );
+
+            xml.Save(filePath);
+        }
+
         public async Task<WorkplaceActivity> GetWorkplaceActivityAsync( int workplaceId)
         {
             var today = DateTime.Today;

@@ -9,8 +9,11 @@
         Height="650"
         MinWidth="900"
         MinHeight="500"
+       
+WindowState="Maximized"
+ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner"
-        ResizeMode="CanResize"
+    
         Background="#F5F7FA">
 
    

@@ -2,6 +2,7 @@
 using DoctorPraca.Model;
 using DoctorPraca.Services;
 using DoctorPraca.VM;
+using Microsoft.Win32;
 using System.Diagnostics;
 using System.IO;
 using System.Text;
@@ -70,7 +71,32 @@ namespace DoctorPraca
                     $"Nie udało się pobrać przychodni.\n{ex.Message}");
             }
         }
+        private async void ExportXml_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new SaveFileDialog
+            {
+                Title = "Eksport bazy DoctorPraca",
+                Filter = "Pliki XML (*.xml)|*.xml",
+                DefaultExt = ".xml",
+                FileName = $"DoctorPraca_{DateTime.Now:yyyy-MM-dd}.xml"
+            };
 
+            if (dialog.ShowDialog() != true)
+                return;
+
+            try
+            {
+                await _workplaceService.ExportToXmlAsync(dialog.FileName);
+
+                DialogService.ShowInfo(
+                    "Eksport bazy danych zakończony pomyślnie.");
+            }
+            catch (Exception ex)
+            {
+                DialogService.ShowError(
+                    $"Błąd eksportu bazy danych: {ex.Message}");
+            }
+        }
         // Dodawanie przychodni
         private async void Button_Click_1(
             object sender,

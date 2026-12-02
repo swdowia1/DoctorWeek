@@ -46,9 +46,9 @@ namespace DoctorPraca
 
 
             //todo nowa baza przy pierwszym uruchomieniu
-            await context.Database.EnsureDeletedAsync();
-            context.Database.Migrate();
-            await SeedData.InitializeAsync(context);
+            //await context.Database.EnsureDeletedAsync();
+            //context.Database.Migrate();
+            //await SeedData.InitializeAsync(context);
 
 
 

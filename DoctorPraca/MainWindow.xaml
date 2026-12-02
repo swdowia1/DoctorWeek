@@ -110,10 +110,20 @@
                
             </StackPanel>
 
-            <Button Grid.Column="1"
-                    Content="+ Dodaj przychodnię"
-                    Style="{StaticResource PrimaryButton}"
-                    Click="Button_Click_1"/>
+            <StackPanel Grid.Column="1"
+            Orientation="Horizontal"
+            VerticalAlignment="Center">
+
+                <Button Content="Eksport XML"
+            Style="{StaticResource PrimaryButton}"
+            Margin="0,0,10,0"
+            Click="ExportXml_Click"/>
+
+                <Button Content="+ Dodaj przychodnię"
+            Style="{StaticResource PrimaryButton}"
+            Click="Button_Click_1"/>
+
+            </StackPanel>
         </Grid>
 
         <!-- Karty przychodni -->
