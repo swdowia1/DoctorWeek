@@ -1,4 +1,5 @@
 ﻿ using DoctorPraca.Dialogs;
+using DoctorPraca.Extensions;
 using DoctorPraca.Model;
 using DoctorPraca.Services;
 using DoctorPraca.VMclass;
@@ -55,7 +56,7 @@ namespace DoctorPraca.VM
             TitleText.Text = workplace.Name;
 
             DateRangeText.Text =
-                $"Raport za okres: {_dateFrom:dd.MM.yyyy} – {_dateTo:dd.MM.yyyy}";
+                $"Raport za okres: {_dateFrom.ToPolishDate()} – {_dateTo.ToPolishDate()}";
             Loaded += WorkplaceReportWindow_Loaded;
         }
 
@@ -85,8 +86,8 @@ namespace DoctorPraca.VM
             _dateFrom = new DateTime(date.Year, date.Month, 1);
             _dateTo = _dateFrom.AddMonths(1).AddDays(-1);
 
-            TitleText.Text = _dateFrom.ToString("MMMM yyyy");
-            DateRangeText.Text = $"{_dateFrom:dd.MM.yyyy} - {_dateTo:dd.MM.yyyy}";
+            TitleText.Text = _dateFrom.ToPolishDate();
+            DateRangeText.Text = $"{_dateFrom.ToPolishDate()} - {_dateTo.ToPolishDate()}";
         }
 
         private async Task PreviousMonth()

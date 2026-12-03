@@ -139,6 +139,43 @@ ResizeMode="NoResize"
 
         </Style>
 
+        <Style x:Key="TimeButton" TargetType="{x:Type Button}">
+            <Setter Property="MinWidth" Value="55"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Margin" Value="4,3"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#34445A"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#DCE5EF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+
+            <!-- Szablon przycisku -->
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="9">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+            <!-- Efekt podświetlenia -->
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsHovered}" Value="True">
+                    <Setter Property="Background" Value="#DCEBFA"/>
+                    <Setter Property="BorderBrush" Value="#83B8EA"/>
+                    <Setter Property="Foreground" Value="#1765AD"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
     </Window.Resources>
 
     <Grid Margin="22">

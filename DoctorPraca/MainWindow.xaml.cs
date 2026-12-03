@@ -84,6 +84,11 @@ namespace DoctorPraca
 
                 DialogService.ShowInfo(
                     "Eksport bazy danych zakończony pomyślnie.");
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = _exportCatalog,
+                    UseShellExecute = true
+                });
             }
             catch (Exception ex)
             {

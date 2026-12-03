@@ -1,4 +1,5 @@
 ﻿using DoctorPraca.Dialogs;
+using DoctorPraca.Extensions;
 using DoctorPraca.Model;
 using DoctorPraca.Services;
 using DoctorPraca.VMclass;
@@ -69,9 +70,7 @@ namespace DoctorPraca.VM
         {
             var culture = new CultureInfo("pl-PL");
 
-            DataTextBlock.Text = _selectedDate.ToString(
-                "dddd, dd.MM.yyyy",
-                culture);
+            DataTextBlock.Text = _selectedDate.ToPolishDate();
 
             var entries = await _Service.GetByDateAsync(
                 _workplace.Id,

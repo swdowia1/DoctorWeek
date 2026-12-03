@@ -1,10 +1,12 @@
 ﻿using DoctorPraca.Dialogs;
+using DoctorPraca.Extensions;
 using DoctorPraca.Model;
 using DoctorPraca.Services;
 using DoctorPraca.VMclass;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -52,13 +54,13 @@ namespace DoctorPraca.VM
             // Powiązanie okna z właściwością OtherWork
             DataContext = this;
 
-            DateTextBlock.Text = _date.ToString("dd.MM.yyyy");
+            DateTextBlock.Text = _date.ToPolishDate();
 
             Loaded += AddWorkWindow_Loaded;
         }
         private void UpdateSelectedDate(DateTime date)
         {
-            DateTextBlock.Text = date.ToString("dddd, dd MMMM yyyy");
+            DateTextBlock.Text = date.ToPolishDate();
         }
         private void WorkCalendar_SelectedDatesChanged(
     object sender,
@@ -129,14 +131,14 @@ namespace DoctorPraca.VM
                 options.Add(new TimeOption
                 {
                     Ilosc = minutes,
-                    Label = minutes.ToString()
+                    Label = minutes.ToString("0.#", CultureInfo.GetCultureInfo("pl-PL"))
                 });
             }
 
             return options;
         }
 
-       
+
         // =========================================
         // ZWYKŁE RODZAJE PRACY
         // =========================================

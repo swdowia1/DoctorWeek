@@ -1,4 +1,5 @@
-﻿using DoctorPraca.Model;
+﻿using DoctorPraca.Extensions;
+using DoctorPraca.Model;
 using DoctorPraca.VMclass;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -63,7 +64,8 @@ namespace DoctorPraca.Services
                                 new XElement("Id", x.Id),
                                 new XElement("WorkplaceId", x.WorkplaceId),
                                 new XElement("Name", x.Name),
-                                new XElement("Rate", x.Rate)
+                                new XElement("Rate", x.Rate),
+                                 new XElement("ColorHex", x.ColorHex)
                             )
                         )
                     ),
@@ -459,7 +461,7 @@ namespace DoctorPraca.Services
                 foreach (var day in days)
                 {
                     sb.AppendLine("<h3>");
-                    sb.AppendLine(Encode(day.Key.ToString("dddd, dd.MM.yyyy", culture)));
+                    sb.AppendLine(Encode(day.Key.ToPolishDate()));
                     sb.AppendLine("</h3>");
 
                     sb.AppendLine("""
