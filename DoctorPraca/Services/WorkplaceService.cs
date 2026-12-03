@@ -559,7 +559,7 @@ namespace DoctorPraca.Services
         public async Task<List<Workplace>> GetAllAsync()
         {
             return await _context.Workplaces
-                .OrderBy(x => x.Name)
+                .OrderBy(x => x.Id)
                 .ToListAsync();
         }
 

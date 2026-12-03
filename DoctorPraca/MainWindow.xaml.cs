@@ -24,10 +24,12 @@ namespace DoctorPraca
     public partial class MainWindow : Window
     {
         private readonly WorkplaceService _workplaceService;
+        private string _exportCatalog="Backup";
 
         public MainWindow(WorkplaceService workplaceService)
         {
             InitializeComponent();
+            Directory.CreateDirectory(_exportCatalog);
 
             _workplaceService = workplaceService;
         }
@@ -73,20 +75,12 @@ namespace DoctorPraca
         }
         private async void ExportXml_Click(object sender, RoutedEventArgs e)
         {
-            var dialog = new SaveFileDialog
-            {
-                Title = "Eksport bazy DoctorPraca",
-                Filter = "Pliki XML (*.xml)|*.xml",
-                DefaultExt = ".xml",
-                FileName = $"DoctorPraca_{DateTime.Now:yyyy-MM-dd}.xml"
-            };
-
-            if (dialog.ShowDialog() != true)
-                return;
-
+         
+            string FileName = System.IO.Path.Combine(_exportCatalog, $"DoctorPraca_{DateTime.Now:yyyy-MM-dd}.xml");
+           
             try
             {
-                await _workplaceService.ExportToXmlAsync(dialog.FileName);
+                await _workplaceService.ExportToXmlAsync(FileName);
 
                 DialogService.ShowInfo(
                     "Eksport bazy danych zakończony pomyślnie.");
