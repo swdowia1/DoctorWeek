@@ -16,7 +16,130 @@ ResizeMode="NoResize"
     
         Background="#F5F7FA">
 
-   
+    <Window.Resources>
+
+        <!-- MINI KALENDARZ - PRZYCISK DNIA -->
+        <Style x:Key="MiniCalendarDay"
+           TargetType="{x:Type CalendarDayButton}">
+
+            <Setter Property="Width" Value="29"/>
+            <Setter Property="Height" Value="27"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="#26364A"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type CalendarDayButton}">
+
+                        <Border x:Name="DayBorder"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="Transparent"
+                            BorderThickness="0"
+                            CornerRadius="5">
+
+                            <ContentPresenter
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <!-- SOBOTA -->
+                            <DataTrigger Binding="{Binding DayOfWeek}"
+                                     Value="Saturday">
+
+                                <Setter TargetName="DayBorder"
+                                    Property="Background"
+                                    Value="#F0F1F3"/>
+
+                                <Setter Property="Foreground"
+                                    Value="#9299A3"/>
+
+                            </DataTrigger>
+
+                            <!-- NIEDZIELA -->
+                            <DataTrigger Binding="{Binding DayOfWeek}"
+                                     Value="Sunday">
+
+                                <Setter TargetName="DayBorder"
+                                    Property="Background"
+                                    Value="#F0F1F3"/>
+
+                                <Setter Property="Foreground"
+                                    Value="#9299A3"/>
+
+                            </DataTrigger>
+
+                            <!-- DZISIEJSZY DZIEŃ -->
+                            <Trigger Property="IsToday" Value="True">
+
+                                <Setter TargetName="DayBorder"
+                                    Property="BorderBrush"
+                                    Value="#2878D0"/>
+
+                                <Setter TargetName="DayBorder"
+                                    Property="BorderThickness"
+                                    Value="1"/>
+
+                            </Trigger>
+
+                            <!-- NAJECHANIE MYSZKĄ -->
+                            <Trigger Property="IsMouseOver" Value="True">
+
+                                <Setter TargetName="DayBorder"
+                                    Property="Background"
+                                    Value="#DCEBFA"/>
+
+                                <Setter Property="Foreground"
+                                    Value="#2878D0"/>
+
+                            </Trigger>
+
+                            <!-- NIEAKTYWNE DNI POPRZEDNIEGO / NASTĘPNEGO MIESIĄCA -->
+                            <Trigger Property="IsInactive" Value="True">
+
+                                <Setter Property="Foreground"
+                                    Value="#C5CAD1"/>
+
+                            </Trigger>
+
+                            <!-- WYBRANY DZIEŃ -->
+                            <Trigger Property="IsSelected" Value="True">
+
+                                <Setter TargetName="DayBorder"
+                                    Property="Background"
+                                    Value="#2878D0"/>
+
+                                <Setter TargetName="DayBorder"
+                                    Property="BorderBrush"
+                                    Value="#2878D0"/>
+
+                                <Setter Property="Foreground"
+                                    Value="White"/>
+
+                            </Trigger>
+
+                            <!-- WYŁĄCZONY DZIEŃ -->
+                            <Trigger Property="IsEnabled" Value="False">
+
+                                <Setter Property="Opacity"
+                                    Value="0.4"/>
+
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+        </Style>
+
+    </Window.Resources>
 
     <Grid Margin="22">
 
@@ -27,6 +150,7 @@ ResizeMode="NoResize"
         </Grid.RowDefinitions>
 
         <!-- NAGŁÓWEK -->
+        <!-- NAGŁÓWEK -->
         <Grid Grid.Row="0" Margin="0,0,0,20">
 
             <Grid.ColumnDefinitions>
@@ -34,29 +158,51 @@ ResizeMode="NoResize"
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
-            <StackPanel>
-                <Button Content="Zamknij wszystko"
-Width="140"
-Height="38"
-            HorizontalAlignment="Right"
-VerticalAlignment="Top"
-Background="#FDECEC"
-Foreground="#D93025"
-BorderThickness="0"
-Cursor="Hand" Click="Button_Click" 
-/>
+            <!-- LEWA STRONA -->
+            <StackPanel VerticalAlignment="Center">
+
                 <TextBlock Text="Dodaj pracę"
-                           FontSize="26"
-                           FontWeight="Bold"
-                           Foreground="#26364A"/>
+                   FontSize="26"
+                   FontWeight="Bold"
+                   Foreground="#26364A"/>
 
                 <TextBlock x:Name="DateTextBlock"
-                           FontSize="13"
-                           Foreground="#718096"
-                           Margin="0,5,0,0"/>
+                   FontSize="13"
+                   Foreground="#718096"
+                   Margin="0,5,0,0"/>
+
+                <Button Content="Zamknij wszystko"
+                Width="140"
+                Height="35"
+                HorizontalAlignment="Left"
+                Margin="0,12,0,0"
+                Background="#FDECEC"
+                Foreground="#D93025"
+                BorderThickness="0"
+                Cursor="Hand"
+                Click="Button_Click"/>
             </StackPanel>
 
-         
+            <!-- PRAWA STRONA - MINI KALENDARZ -->
+            <Border Grid.Column="1"
+            Background="White"
+            BorderBrush="#DCE3EB"
+            BorderThickness="1"
+            CornerRadius="8"
+            Padding="8">
+
+                <Calendar x:Name="WorkCalendar"
+          Width="220"
+          Height="210"
+          FontSize="11"
+          Background="White"
+          BorderThickness="0"
+          DisplayMode="Month"
+          SelectionMode="SingleDate"
+          SelectedDatesChanged="WorkCalendar_SelectedDatesChanged"
+          CalendarDayButtonStyle="{StaticResource MiniCalendarDay}"/>
+
+            </Border>
 
         </Grid>
 

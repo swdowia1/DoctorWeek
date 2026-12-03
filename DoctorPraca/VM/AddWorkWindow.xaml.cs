@@ -22,7 +22,7 @@ namespace DoctorPraca.VM
     public partial class AddWorkWindow : Window
     {
         private readonly Workplace _workplace;
-        private readonly DateTime _date;
+        private  DateTime _date;
         private readonly WorkplaceService _workplaceService;
 
         public ObservableCollection<RateTypeItem> RateTypes { get; } = new();
@@ -41,7 +41,10 @@ namespace DoctorPraca.VM
             _workplaceService = workplaceService;
 
             // Czas dla sekcji Inne
-          
+            WorkCalendar.SelectedDate = date;
+            WorkCalendar.DisplayDate = date;
+
+            UpdateSelectedDate(date);
 
             // Powiązanie listy z XAML
             RateTypesItemsControl.ItemsSource = RateTypes;
@@ -53,7 +56,22 @@ namespace DoctorPraca.VM
 
             Loaded += AddWorkWindow_Loaded;
         }
+        private void UpdateSelectedDate(DateTime date)
+        {
+            DateTextBlock.Text = date.ToString("dddd, dd MMMM yyyy");
+        }
+        private void WorkCalendar_SelectedDatesChanged(
+    object sender,
+    SelectionChangedEventArgs e)
+        {
+            if (WorkCalendar.SelectedDate is DateTime selectedDate)
+            {
+                UpdateSelectedDate(selectedDate);
 
+                // Tutaj aktualizujemy datę dodawanej pracy
+                _date = selectedDate;
+            }
+        }
         // =========================================
         // POBIERANIE RODZAJÓW PRACY
         // =========================================
