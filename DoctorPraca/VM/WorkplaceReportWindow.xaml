@@ -135,6 +135,20 @@
                                                             Binding="{Binding Amount,
                                                             StringFormat={}{0:N2} zł}"
                                                             Width="1*"/>
+                                        <DataGridTemplateColumn Header="Akcje" Width="90">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button Content="Usuń"
+                    Padding="8,4"
+                    Background="#FEE2E2"
+                    Foreground="#B91C1C"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="DeleteEntry_Click"
+                    Tag="{Binding WorkId}"/>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
 
                                     </DataGrid.Columns>
                                 </DataGrid>

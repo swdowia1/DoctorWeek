@@ -21,8 +21,6 @@ namespace DoctorPraca.VMclass
 
 
 
-        public string SelectedTimeLabel { get; set; } = "1 h";
-
         public List<TimeOption> TimeOptions { get; set; } = new();
     }
 }

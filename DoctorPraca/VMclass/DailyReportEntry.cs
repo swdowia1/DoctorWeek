@@ -9,6 +9,7 @@ namespace DoctorPraca.VMclass
 
     public class DailyReportEntry
     {
+        public int WorkId { get; set; }
         public string WorkType { get; set; } = "";
 
         public decimal Quantity { get; set; } = 0;

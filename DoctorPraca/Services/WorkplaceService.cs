@@ -757,7 +757,11 @@ namespace DoctorPraca.Services
 
             await _context.SaveChangesAsync();
         }
-
+        /// <summary>
+        /// usuwanie wpisu pracy
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
         internal async Task DeleteWorkAsync(int id)
         {
             var workEntry = await _context.WorkEntries

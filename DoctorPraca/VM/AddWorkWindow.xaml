@@ -338,11 +338,7 @@ ResizeMode="NoResize"
 
                                                 </ItemsControl>
 
-                                                <TextBlock Text="{Binding SelectedTimeLabel}"
-                                                           FontSize="11"
-                                                           Foreground="#2878D0"
-                                                           Margin="3,6,0,0"/>
-
+                                               
                                             </StackPanel>
 
                                         </Grid>

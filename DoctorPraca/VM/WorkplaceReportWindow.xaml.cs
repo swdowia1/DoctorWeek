@@ -132,7 +132,7 @@ namespace DoctorPraca.VM
                         Entries = group.Select(x => new DailyReportEntry
                         {
                             WorkType = x.RateType?.Name ?? "Inne",
-
+                            WorkId = x.Id,
                             // Ilość przechowywana w minutach
                             Quantity = x.Quantity,
 
@@ -162,7 +162,33 @@ namespace DoctorPraca.VM
                     $"Nie udało się pobrać raportu.\n{ex.Message}");
             }
         }
+        private async void DeleteEntry_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is not Button button ||
+                button.Tag is not int entryId)
+                return;
 
+            bool confirmed = DialogService.ShowQuestion(
+                "Czy na pewno chcesz usunąć ten wpis pracy?");
+
+            if (!confirmed)
+                return;
+
+            try
+            {
+               // await _workEntryService.DeleteAsync(entryId);
+                await _workplaceService.DeleteWorkAsync(entryId);
+
+                await LoadReportAsync();
+
+                DialogService.ShowInfo("Wpis został usunięty.");
+            }
+            catch (Exception ex)
+            {
+                DialogService.ShowError(
+                    $"Nie udało się usunąć wpisu.\n{ex.Message}");
+            }
+        }
         private async void btnNext_Click(object sender, RoutedEventArgs e)
         {
             await NextMonth();
