@@ -144,6 +144,7 @@
                     Foreground="#B91C1C"
                     BorderThickness="0"
                     Cursor="Hand"
+                                                            Height="30"
                     Click="DeleteEntry_Click"
                     Tag="{Binding WorkId}"/>
                                                 </DataTemplate>
