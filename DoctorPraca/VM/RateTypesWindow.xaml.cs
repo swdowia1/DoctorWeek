@@ -1,19 +1,12 @@
-﻿using DoctorPraca.Dialogs;
+﻿
+using DoctorPraca.Dialogs;
 using DoctorPraca.Model;
 using DoctorPraca.Services;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace DoctorPraca.VM
 {
@@ -21,7 +14,8 @@ namespace DoctorPraca.VM
     {
         private readonly WorkplaceService _workplaceService;
         private readonly Workplace _workplace;
-        private string _selectedColorHex = "#2878D0";
+
+        private string _selectedColorHex = string.Empty;
 
         public RateTypesWindow(
             WorkplaceService workplaceService,
@@ -36,6 +30,11 @@ namespace DoctorPraca.VM
 
             Loaded += RateTypesWindow_Loaded;
         }
+
+        // ==========================================
+        // WYBÓR KOLORU
+        // ==========================================
+
         private void Color_Checked(object sender, RoutedEventArgs e)
         {
             if (sender is RadioButton radioButton &&
@@ -44,6 +43,7 @@ namespace DoctorPraca.VM
                 _selectedColorHex = color;
             }
         }
+
         // ==========================================
         // POBIERANIE LISTY TYPÓW PŁATNOŚCI
         // ==========================================
@@ -57,8 +57,61 @@ namespace DoctorPraca.VM
 
         private async Task LoadRateTypesAsync()
         {
-            dgRateTypes.ItemsSource =
+            var rateTypes =
                 await _workplaceService.GetRateTypesAsync(_workplace.Id);
+
+            dgRateTypes.ItemsSource = rateTypes;
+
+            UpdateAvailableColors(rateTypes);
+        }
+
+        // ==========================================
+        // FILTROWANIE DOSTĘPNYCH KOLORÓW
+        // ==========================================
+
+        private void UpdateAvailableColors(
+            System.Collections.Generic.IEnumerable<RateType> rateTypes)
+        {
+            var usedColors = rateTypes
+                .Select(x => NormalizeColor(x.ColorHex))
+                .ToHashSet();
+
+            RadioButton firstAvailable = null;
+
+            foreach (RadioButton radio in spColors.Children
+                         .OfType<RadioButton>())
+            {
+                string color = radio.Tag?.ToString() ?? "";
+
+                bool isUsed = usedColors.Contains(
+                    NormalizeColor(color));
+
+                radio.Visibility = isUsed
+                    ? Visibility.Collapsed
+                    : Visibility.Visible;
+
+                radio.IsChecked = false;
+
+                if (!isUsed && firstAvailable == null)
+                {
+                    firstAvailable = radio;
+                }
+            }
+
+            // Automatycznie zaznacz pierwszy wolny kolor
+            if (firstAvailable != null)
+            {
+                firstAvailable.IsChecked = true;
+            }
+            else
+            {
+                _selectedColorHex = string.Empty;
+            }
+        }
+
+        private static string NormalizeColor(string color)
+        {
+            return (color ?? "").Trim().ToUpperInvariant();
         }
 
         // ==========================================
@@ -73,7 +126,6 @@ namespace DoctorPraca.VM
                 button.DataContext is not RateType rateType)
                 return;
 
-            // Zatwierdź edycję komórki i wiersza
             dgRateTypes.CommitEdit(DataGridEditingUnit.Cell, true);
             dgRateTypes.CommitEdit(DataGridEditingUnit.Row, true);
 
@@ -148,7 +200,6 @@ namespace DoctorPraca.VM
             RoutedEventArgs e)
         {
             string name = txtNewName.Text.Trim();
-            string ColorHex = _selectedColorHex;
 
             if (string.IsNullOrWhiteSpace(name))
             {
@@ -161,7 +212,16 @@ namespace DoctorPraca.VM
             {
                 DialogService.ShowWarning(
                     "Podaj poprawną kwotę w pełnych złotych.");
+
                 txtNewRate.Focus();
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(_selectedColorHex))
+            {
+                DialogService.ShowWarning(
+                    "Wszystkie dostępne kolory są już wykorzystane.");
+
                 return;
             }
 
@@ -172,7 +232,7 @@ namespace DoctorPraca.VM
                     WorkplaceId = _workplace.Id,
                     Name = name,
                     Rate = rate,
-                    ColorHex = ColorHex
+                    ColorHex = _selectedColorHex
                 };
 
                 await _workplaceService.AddRateTypeAsync(rateType);
@@ -197,4 +257,3 @@ namespace DoctorPraca.VM
         }
     }
 }
-

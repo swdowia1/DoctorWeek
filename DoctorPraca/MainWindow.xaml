@@ -173,16 +173,10 @@
                                                    Margin="0,5,0,0"/>
                                     </StackPanel>
 
-                                    <Button Grid.Column="1"
-                                            Content="Usuń"
-                                            Tag="{Binding Id}"
-                                            Width="65"
-                                            Height="28"
-                                            Background="#FDECEC"
-                                            Foreground="#D93025"
-                                            BorderThickness="0"
-                                            Cursor="Hand"
-                                            Click="UsunPrzychodnie_Click"/>
+                                   
+                                    <Button  Grid.Column="1" Style="{StaticResource DeleteIconButton}"
+                    Tag="{Binding Id}"
+                    Click="UsunPrzychodnie_Click"/>
                                 </Grid>
 
                                 <!-- Status dzisiejszy -->

@@ -69,6 +69,7 @@ namespace DoctorPraca.VM
             try
             {
                 string nip = NipTextBox.Text.Trim();
+                nip = nip.Replace("-", "").Replace(" ", "");
 
                 var company = await _wlApiService.SearchByNipAsync(nip);
 
