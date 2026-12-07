@@ -231,14 +231,6 @@
                                     </StackPanel>
                                 </Grid>
 
-                                <Separator Margin="0,15,0,10"
-                                           Background="#E6EAF0"/>
-
-                                <TextBlock Text="Dwuklik, aby otworzyć przychodnię  →"
-                                           FontSize="12"
-                                           Foreground="#2563EB"
-                                           HorizontalAlignment="Right"/>
-
                             </StackPanel>
                         </Border>
 
