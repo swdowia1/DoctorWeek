@@ -260,15 +260,9 @@
                     <DataGridTemplateColumn Header="Akcje" Width="80">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <Button Content="🗑"
-                    Width="35"
-                    Height="30"
-                    Background="#FDECEC"
-                    Foreground="#D93025"
-                    BorderThickness="0"
-                    Cursor="Hand"
+                                <Button  Style="{StaticResource DeleteIconButton}"
                     Click="UsunPrace_Click"
-                    ToolTip="Usuń wpis"/>
+                                         />
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>

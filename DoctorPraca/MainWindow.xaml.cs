@@ -173,17 +173,28 @@ namespace DoctorPraca
 
 
 
-        private void EdytujNazwePrzychodni_Click(object sender, RoutedEventArgs e)
+        private async void EdytujNazwePrzychodni_Click(object sender, RoutedEventArgs e)
         {
-            string? newName = DialogService.ShowInput(
-   "Podaj nową nazwę przychodni:",
-  "nowa nazwa",
-   "Zmiana nazwy przychodni");
 
-            if (newName == null)
-                return;
+            if (sender is Button button && button.Tag is Workplace workplace)
+            {
+                // Masz dostęp do całego obiektu
+                int workPlaceId = workplace.Id;
+                string name = workplace.Name;
 
-            DialogService.ShowInfo($"Nowa nazwa przychodni: {newName}");
+                string? newName = DialogService.ShowInput(
+       "Podaj nową nazwę przychodni:",
+      name,
+       "Zmiana nazwy przychodni");
+
+                if (newName == null)
+                    return;
+
+               bool result= await _workplaceService.ChangeNameWorkPlace(workPlaceId, newName);
+                if(result)
+                    await LoadWorkplacesAsync();
+
+            }
         }
     }
 }

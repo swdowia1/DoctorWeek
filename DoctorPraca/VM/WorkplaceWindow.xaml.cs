@@ -55,7 +55,7 @@ namespace DoctorPraca.VM
 
                 await LoadDayAsync();
 
-                DialogService.ShowInfo("Wpis został usunięty.");
+               
             }
             catch (Exception ex)
             {

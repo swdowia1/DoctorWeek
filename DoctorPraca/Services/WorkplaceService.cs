@@ -816,5 +816,21 @@ namespace DoctorPraca.Services
                 .AsNoTracking()
                 .ToListAsync(); 
         }
+
+        internal async Task<bool> ChangeNameWorkPlace(int workPlaceId, string newName)
+        {
+            var workplace = await _context.Workplaces
+               .Include(x => x.RateTypes)
+               .Include(x => x.WorkEntries)
+               .FirstOrDefaultAsync(x => x.Id == workPlaceId);
+
+            if (workplace == null)
+                return false;
+            workplace.Name = newName;
+            _context.Workplaces.Update(workplace);
+            _context.SaveChangesAsync();
+                        return true;
+
+        }
     }
 }

@@ -181,7 +181,7 @@
 
                                         <!-- Edycja nazwy -->
                                         <Button Style="{StaticResource EditIconButton}"
-            Tag="{Binding Id}"
+            Tag="{Binding}"
             ToolTip="Zmień nazwę przychodni"
             Click="EdytujNazwePrzychodni_Click"
             Margin="0,0,6,0"/>
