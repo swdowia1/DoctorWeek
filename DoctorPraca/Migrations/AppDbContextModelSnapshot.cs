@@ -85,6 +85,34 @@ namespace DoctorPraca.Migrations
                     b.ToTable("WorkEntries");
                 });
 
+            modelBuilder.Entity("DoctorPraca.Model.WorkSchedule", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("DayOfWeek")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("RateTypeId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("WorkplaceId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RateTypeId");
+
+                    b.HasIndex("WorkplaceId", "DayOfWeek", "RateTypeId")
+                        .IsUnique();
+
+                    b.ToTable("WorkSchedules");
+                });
+
             modelBuilder.Entity("DoctorPraca.Model.Workplace", b =>
                 {
                     b.Property<int>("Id")
@@ -134,6 +162,25 @@ namespace DoctorPraca.Migrations
                         .WithMany("WorkEntries")
                         .HasForeignKey("WorkplaceId")
                         .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("RateType");
+
+                    b.Navigation("Workplace");
+                });
+
+            modelBuilder.Entity("DoctorPraca.Model.WorkSchedule", b =>
+                {
+                    b.HasOne("DoctorPraca.Model.RateType", "RateType")
+                        .WithMany()
+                        .HasForeignKey("RateTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DoctorPraca.Model.Workplace", "Workplace")
+                        .WithMany()
+                        .HasForeignKey("WorkplaceId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("RateType");

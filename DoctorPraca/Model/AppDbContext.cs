@@ -12,7 +12,7 @@ namespace DoctorPraca.Model
         public DbSet<Workplace> Workplaces => Set<Workplace>();
 
         public DbSet<RateType> RateTypes => Set<RateType>();
-
+        public DbSet<WorkSchedule> WorkSchedules => Set<WorkSchedule>();
         public DbSet<WorkEntry> WorkEntries => Set<WorkEntry>();
 
 
@@ -67,6 +67,14 @@ namespace DoctorPraca.Model
 
             modelBuilder.Entity<WorkEntry>()
                 .HasIndex(x => x.Date);
+            modelBuilder.Entity<WorkSchedule>()
+    .HasIndex(x => new
+    {
+        x.WorkplaceId,
+        x.DayOfWeek,
+        x.RateTypeId
+    })
+    .IsUnique();
         }
     }
 }
