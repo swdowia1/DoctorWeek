@@ -57,6 +57,7 @@
                                FontWeight="Bold"
                                Foreground="#202938"
                                Margin="0,5,0,0"/>
+                    
                 </StackPanel>
             </Border>
 
@@ -173,10 +174,25 @@
                                                    Margin="0,5,0,0"/>
                                     </StackPanel>
 
-                                   
-                                    <Button  Grid.Column="1" Style="{StaticResource DeleteIconButton}"
-                    Tag="{Binding Id}"
-                    Click="UsunPrzychodnie_Click"/>
+                                    <!-- Przyciski edycji i usuwania -->
+                                    <StackPanel Grid.Column="1"
+            Orientation="Horizontal"
+            VerticalAlignment="Top">
+
+                                        <!-- Edycja nazwy -->
+                                        <Button Style="{StaticResource EditIconButton}"
+            Tag="{Binding Id}"
+            ToolTip="Zmień nazwę przychodni"
+            Click="EdytujNazwePrzychodni_Click"
+            Margin="0,0,6,0"/>
+
+                                        <!-- Usuwanie -->
+                                        <Button Style="{StaticResource DeleteIconButton}"
+            Tag="{Binding Id}"
+            ToolTip="Usuń przychodnię"
+            Click="UsunPrzychodnie_Click"/>
+
+                                    </StackPanel>
                                 </Grid>
 
                                 <!-- Status dzisiejszy -->

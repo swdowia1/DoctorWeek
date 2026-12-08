@@ -170,5 +170,20 @@ namespace DoctorPraca
                     $"Nie udało się dezaktywować przychodni.\n{ex.Message}");
             }
         }
+
+
+
+        private void EdytujNazwePrzychodni_Click(object sender, RoutedEventArgs e)
+        {
+            string? newName = DialogService.ShowInput(
+   "Podaj nową nazwę przychodni:",
+  "nowa nazwa",
+   "Zmiana nazwy przychodni");
+
+            if (newName == null)
+                return;
+
+            DialogService.ShowInfo($"Nowa nazwa przychodni: {newName}");
+        }
     }
 }

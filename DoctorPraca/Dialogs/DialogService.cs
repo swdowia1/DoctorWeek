@@ -45,5 +45,26 @@ namespace DoctorPraca.Dialogs
 
             return dialog.ShowDialog() == true;
         }
+
+        public static string? ShowInput(
+    string message,
+    string defaultValue = "",
+    string title = "Podaj wartość")
+        {
+            var dialog = new InputDialogWindow(
+                title,
+                message,
+                defaultValue);
+
+            if (Application.Current?.MainWindow is Window owner
+                && owner.IsVisible)
+            {
+                dialog.Owner = owner;
+            }
+
+            return dialog.ShowDialog() == true
+                ? dialog.InputValue
+                : null;
+        }
     }
 }
