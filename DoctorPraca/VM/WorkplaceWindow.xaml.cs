@@ -195,6 +195,16 @@ namespace DoctorPraca.VM
             window.ShowDialog();
         }
 
+        private void btnPlan_Click(object sender, RoutedEventArgs e)
+        {
+            var window = new WorkScheduleWindow(_Service, _workplace)
+            {
+                Owner = this
+            };
+
+            window.ShowDialog();
+        }
+
         // ==========================================
         // DODAWANIE PRACY
         // ==========================================

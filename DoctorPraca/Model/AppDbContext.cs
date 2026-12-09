@@ -70,7 +70,7 @@ namespace DoctorPraca.Model
             modelBuilder.Entity<WorkSchedule>()
     .HasIndex(x => new
     {
-        x.WorkplaceId,
+       
         x.DayOfWeek,
         x.RateTypeId
     })

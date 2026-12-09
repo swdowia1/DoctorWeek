@@ -100,14 +100,11 @@ namespace DoctorPraca.Migrations
                     b.Property<int>("RateTypeId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("WorkplaceId")
-                        .HasColumnType("INTEGER");
-
                     b.HasKey("Id");
 
                     b.HasIndex("RateTypeId");
 
-                    b.HasIndex("WorkplaceId", "DayOfWeek", "RateTypeId")
+                    b.HasIndex("DayOfWeek", "RateTypeId")
                         .IsUnique();
 
                     b.ToTable("WorkSchedules");
@@ -177,15 +174,7 @@ namespace DoctorPraca.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("DoctorPraca.Model.Workplace", "Workplace")
-                        .WithMany()
-                        .HasForeignKey("WorkplaceId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.Navigation("RateType");
-
-                    b.Navigation("Workplace");
                 });
 
             modelBuilder.Entity("DoctorPraca.Model.RateType", b =>

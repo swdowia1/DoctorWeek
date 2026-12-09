@@ -124,6 +124,15 @@ namespace DoctorPraca.Services
             };
         }
         #endregion
+
+        #region planowanie 
+        public async Task<List<WorkSchedule>> GetWorkSchedules(int workplaceId)
+        {
+            return await _context.WorkSchedules
+                .Where(x => x.RateType.WorkplaceId == workplaceId)
+                .ToListAsync();
+        }
+        #endregion
         public async Task<List<WorkEntry>> GetWorkEntriesAsync(
      int workplaceId,
      DateTime dateFrom,

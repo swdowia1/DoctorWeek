@@ -33,6 +33,7 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
             <StackPanel Orientation="Horizontal"
@@ -54,6 +55,7 @@
                 </StackPanel>
 
             </StackPanel>
+            <Button Grid.Column="4" x:Name="btnPlan" Content="Planowaneie" Click="btnPlan_Click"></Button>
             <Button x:Name="btnAddPayment" Content="+ Dodaj płatność"
                     Grid.Column="3"
                      Style="{StaticResource OtherButton}" 

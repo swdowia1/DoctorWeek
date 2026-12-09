@@ -27,6 +27,7 @@ namespace DoctorPraca.VM
             _workplaceService = workplaceService;
 
             Loaded += (_, _) => NameTextBox.Focus();
+            NipTextBox.Text= "5222396142";
         }
 
         private async void Zapisz_Click(object sender, RoutedEventArgs e)

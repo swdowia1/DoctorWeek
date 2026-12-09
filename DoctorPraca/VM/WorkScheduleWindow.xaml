@@ -1,0 +1,69 @@
+﻿<Window x:Class="DoctorPraca.VM.WorkScheduleWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Planowanie tygodnia"
+        Height="650"
+        Width="1050"
+        MinHeight="500"
+        MinWidth="850"
+        WindowStartupLocation="CenterOwner"
+   >
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+              HorizontalScrollBarVisibility="Auto">
+
+        <ItemsControl x:Name="ScheduleList">
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+
+                    <Border BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="0,0,0,1"
+                        Padding="8">
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="160"/>
+                                <ColumnDefinition Width="80"/>
+                                <ColumnDefinition Width="80"/>
+                                <ColumnDefinition Width="80"/>
+                                <ColumnDefinition Width="80"/>
+                                <ColumnDefinition Width="80"/>
+                                <ColumnDefinition Width="80"/>
+                                <ColumnDefinition Width="80"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0"
+                                   Text="{Binding RateType.Name}"
+                                   VerticalAlignment="Center"
+                                   FontWeight="SemiBold"/>
+
+                            <TextBox Grid.Column="1"
+                                 Text="{Binding Monday, UpdateSourceTrigger=PropertyChanged}"/>
+
+                            <TextBox Grid.Column="2"
+                                 Text="{Binding Tuesday, UpdateSourceTrigger=PropertyChanged}"/>
+
+                            <TextBox Grid.Column="3"
+                                 Text="{Binding Wednesday, UpdateSourceTrigger=PropertyChanged}"/>
+
+                            <TextBox Grid.Column="4"
+                                 Text="{Binding Thursday, UpdateSourceTrigger=PropertyChanged}"/>
+
+                            <TextBox Grid.Column="5"
+                                 Text="{Binding Friday, UpdateSourceTrigger=PropertyChanged}"/>
+
+                            <TextBox Grid.Column="6"
+                                 Text="{Binding Saturday, UpdateSourceTrigger=PropertyChanged}"/>
+
+                            <TextBox Grid.Column="7"
+                                 Text="{Binding Sunday, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        </Grid>
+                    </Border>
+
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </ScrollViewer>
+</Window>
