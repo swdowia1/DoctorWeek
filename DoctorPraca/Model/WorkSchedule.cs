@@ -8,9 +8,8 @@ namespace DoctorPraca.Model
 {
     public class WorkSchedule
     {
-        public int Id { get; set; }
+        public Guid Id { get; set; } = Guid.NewGuid();
 
-       
 
         // 1 = poniedziałek, 7 = niedziela
         public int DayOfWeek { get; set; }
@@ -18,7 +17,7 @@ namespace DoctorPraca.Model
         public int RateTypeId { get; set; }
         public RateType RateType { get; set; } = null!;
 
-        // Czas pracy w minutach
-        public int Quantity { get; set; }
+      
+        public decimal Quantity { get; set; }
     }
 }

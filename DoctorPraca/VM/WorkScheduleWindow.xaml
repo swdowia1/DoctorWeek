@@ -212,16 +212,21 @@
             HorizontalAlignment="Right"
             Margin="0,15,0,0">
 
-            <Button Content="Anuluj"
+            <Button Content="Reset"
             Width="110"
             Height="38"
             Margin="0,0,10,0"
-            Click="BtnCancel_Click"/>
+            Click="BtnReset_Click"/>
 
-            <Button Content="Zapisz"
-            Width="110"
-            Height="38"
-            Click="BtnSave_Click"/>
+            <Button x:Name="btnCurrentMonth" Content="Zapisz"
+            Width="310"
+            Height="38" Click="btnCurrentMonth_Click"
+            />
+            <Button x:Name="btnCurrentNext" Content="Zapisz"
+ Width="310"
+ Height="38" Click="btnCurrentNext_Click"
+                   
+/>
 
         </StackPanel>
 

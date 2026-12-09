@@ -39,11 +39,15 @@ namespace DoctorPraca.Services
                 .AsNoTracking()
                 .ToListAsync();
 
+            var workSchedules = await _context.WorkSchedules
+                .AsNoTracking()
+                .ToListAsync();
+
             var xml = new XDocument(
                 new XDeclaration("1.0", "utf-8", null),
 
                 new XElement("DoctorPracaBackup",
-                    new XAttribute("Version", "1.0"),
+                    new XAttribute("Version", "1.1"),
                     new XAttribute("CreatedAt", DateTime.Now.ToString("O")),
 
                     new XElement("Workplaces",
@@ -53,7 +57,6 @@ namespace DoctorPraca.Services
                                 new XElement("Name", x.Name),
                                 new XElement("Address", x.Address),
                                 new XElement("Notes", x.Notes)
-                               
                             )
                         )
                     ),
@@ -65,7 +68,7 @@ namespace DoctorPraca.Services
                                 new XElement("WorkplaceId", x.WorkplaceId),
                                 new XElement("Name", x.Name),
                                 new XElement("Rate", x.Rate),
-                                 new XElement("ColorHex", x.ColorHex)
+                                new XElement("ColorHex", x.ColorHex)
                             )
                         )
                     ),
@@ -85,13 +88,23 @@ namespace DoctorPraca.Services
                                 new XElement("CreatedAt", x.CreatedAt.ToString("O"))
                             )
                         )
+                    ),
+
+                    new XElement("WorkSchedules",
+                        workSchedules.Select(x =>
+                            new XElement("WorkSchedule",
+                                new XElement("Id", x.Id),
+                               new XElement("DayOfWeek", x.DayOfWeek),
+                                new XElement("RateTypeId", x.RateTypeId),
+                                new XElement("Quantity", x.Quantity)
+                            )
+                        )
                     )
                 )
             );
 
             xml.Save(filePath);
         }
-
         public async Task<WorkplaceActivity> GetWorkplaceActivityAsync( int workplaceId)
         {
             var today = DateTime.Today;
@@ -197,374 +210,7 @@ namespace DoctorPraca.Services
                 .AsNoTracking()
                 .ToListAsync();
         }
-        public async Task<string> GenerateHtmlReportAsync(int workplaceId)
-        {
-            var workplace = await _context.Workplaces
-                .AsNoTracking()
-                .FirstOrDefaultAsync(x => x.Id == workplaceId);
-
-            if (workplace == null)
-                throw new InvalidOperationException("Nie znaleziono przychodni.");
-
-            var entries = await _context.WorkEntries
-                .AsNoTracking()
-                .Include(x => x.RateType)
-                .Where(x => x.WorkplaceId == workplaceId)
-                .OrderBy(x => x.Date)
-                .ToListAsync();
-
-            var culture = CultureInfo.GetCultureInfo("pl-PL");
-            var sb = new StringBuilder();
-
-            string Encode(string? value)
-                => WebUtility.HtmlEncode(value ?? "");
-
-            string Money(decimal value)
-                => value.ToString("C2", culture);
-
-            string RateMoney(decimal grosze)
-                => Money(grosze / 100m);
-
-           
-
-            sb.AppendLine("""
-<!DOCTYPE html>
-<html lang="pl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raport przychodni</title>
-
-<style>
-    * {
-        box-sizing: border-box;
-    }
-
-    body {
-        font-family: Arial, sans-serif;
-        background: #f1f5f9;
-        color: #1e293b;
-        margin: 0;
-        padding: 30px;
-    }
-
-    .container {
-        max-width: 1100px;
-        margin: auto;
-    }
-
-    .header {
-        background: #17324d;
-        color: white;
-        padding: 30px;
-        border-radius: 12px;
-        margin-bottom: 25px;
-    }
-
-    .header h1 {
-        margin: 0 0 10px;
-    }
-
-    .header p {
-        margin: 5px 0;
-        color: #dbeafe;
-    }
-
-    .cards {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 15px;
-        margin-bottom: 25px;
-    }
-
-    .card {
-        background: white;
-        padding: 22px;
-        border-radius: 10px;
-        box-shadow: 0 2px 8px #0000000c;
-    }
-
-    .card .label {
-        color: #64748b;
-        font-size: 14px;
-    }
-
-    .card .value {
-        font-size: 25px;
-        font-weight: bold;
-        margin-top: 8px;
-        color: #15803d;
-    }
-
-    .section {
-        background: white;
-        padding: 22px;
-        border-radius: 10px;
-        margin-bottom: 22px;
-    }
-
-    h2 {
-        margin-top: 0;
-        color: #17324d;
-    }
-
-    h3 {
-        margin-top: 25px;
-        color: #334155;
-    }
-
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 15px;
-    }
-
-    th, td {
-        padding: 12px;
-        text-align: left;
-        border-bottom: 1px solid #e2e8f0;
-    }
-
-    th {
-        background: #f1f5f9;
-        color: #475569;
-    }
-
-    .amount {
-        text-align: right;
-        font-weight: bold;
-        white-space: nowrap;
-    }
-
-    .description {
-        color: #64748b;
-        font-size: 13px;
-        white-space: pre-wrap;
-        margin-top: 4px;
-    }
-
-    .subtotal {
-        text-align: right;
-        font-size: 18px;
-        font-weight: bold;
-        margin-top: 15px;
-        color: #15803d;
-    }
-
-    .empty {
-        color: #64748b;
-        padding: 20px 0;
-    }
-
-    .footer {
-        text-align: center;
-        color: #94a3b8;
-        font-size: 12px;
-        margin-top: 30px;
-    }
-
-    @media print {
-        body {
-            background: white;
-            padding: 0;
-        }
-
-        .header {
-            print-color-adjust: exact;
-            -webkit-print-color-adjust: exact;
-        }
-
-        .card, .section {
-            box-shadow: none;
-            border: 1px solid #ddd;
-            break-inside: avoid;
-        }
-
-        button {
-            display: none;
-        }
-    }
-
-    @media (max-width: 650px) {
-        body {
-            padding: 10px;
-        }
-
-        .section {
-            padding: 12px;
-            overflow-x: auto;
-        }
-
-        table {
-            min-width: 600px;
-        }
-    }
-</style>
-</head>
-<body>
-<div class="container">
-""");
-
-            // Nagłówek
-            sb.AppendLine("<div class='header'>");
-            sb.AppendLine("<h1>Raport pracy</h1>");
-            sb.AppendLine($"<h2 style='color:white'>{Encode(workplace.Name)}</h2>");
-
-            if (!string.IsNullOrWhiteSpace(workplace.Address))
-                sb.AppendLine($"<p>{Encode(workplace.Address)}</p>");
-
-            if (!string.IsNullOrWhiteSpace(workplace.Notes))
-                sb.AppendLine($"<p>{Encode(workplace.Notes)}</p>");
-
-            sb.AppendLine("<p>Pełna historia wpisów</p>");
-            sb.AppendLine("</div>");
-
-            // Podsumowanie
-            sb.AppendLine("<div class='cards'>");
-
-         
-
-            sb.AppendLine($"""
-        <div class="card">
-            <div class="label">Liczba wpisów</div>
-            <div class="value">{entries.Count}</div>
-        </div>
-        """);
-
-            sb.AppendLine($"""
-        <div class="card">
-            <div class="label">Liczba miesięcy z wpisami</div>
-            <div class="value">
-                {entries.Select(x => new { x.Date.Year, x.Date.Month }).Distinct().Count()}
-            </div>
-        </div>
-        """);
-
-            sb.AppendLine("</div>");
-
-            // Historia pogrupowana według miesięcy i dni
-            if (entries.Count == 0)
-            {
-                sb.AppendLine("<div class='section empty'>Brak wpisów pracy.</div>");
-            }
-
-            var months = entries
-                .GroupBy(x => new { x.Date.Year, x.Date.Month })
-                .OrderBy(x => x.Key.Year)
-                .ThenBy(x => x.Key.Month);
-
-            foreach (var month in months)
-            {
-                var monthDate = new DateTime(
-                    month.Key.Year,
-                    month.Key.Month,
-                    1);
-
-                sb.AppendLine("<div class='section'>");
-                sb.AppendLine($"<h2>{Encode(monthDate.ToString("MMMM yyyy", culture))}</h2>");
-
-                var days = month
-                    .GroupBy(x => x.Date.Date)
-                    .OrderBy(x => x.Key);
-
-                foreach (var day in days)
-                {
-                    sb.AppendLine("<h3>");
-                    sb.AppendLine(Encode(day.Key.ToPolishDate()));
-                    sb.AppendLine("</h3>");
-
-                    sb.AppendLine("""
-                <table>
-                <thead>
-                <tr>
-                    <th>Rodzaj pracy</th>
-                    <th>Ilość</th>
-                    <th>Stawka historyczna</th>
-                    <th>Opis</th>
-                    <th class="amount">Kwota</th>
-                </tr>
-                </thead>
-                <tbody>
-                """);
-                    decimal subtotalCents = 0;
-                    foreach (var entry in day)
-                    {
-                        string rateName = entry.RateType?.Name ?? "Brak typu";
-
-                        sb.AppendLine("<tr>");
-
-                        sb.AppendLine($"<td>{Encode(rateName)}</td>");
-                        sb.AppendLine($"<td>{entry.Quantity}</td>");
-                        sb.AppendLine($"<td>{RateMoney(entry.RateSnapshot)}</td>");
-
-                        sb.AppendLine(
-                            $"<td class='description'>{Encode(entry.Notes)}</td>");
-                        subtotalCents += entry.RateSnapshot * entry.Quantity;
-                        sb.AppendLine($"<td>{RateMoney(entry.RateSnapshot*entry.Quantity)}</td>");
-
-                        sb.AppendLine("</tr>");
-                    }
-
-                    sb.AppendLine("</tbody></table>");
-
-                    sb.AppendLine($"<div class='subtotal'>{RateMoney(subtotalCents)}</div>");
-
-                  
-                }
-
-              
-
-               
-
-                sb.AppendLine("</div>");
-            }
-
-            // Podsumowanie według rodzaju rozliczenia
-            sb.AppendLine("<div class='section'>");
-            sb.AppendLine("<h2>Podsumowanie według rodzaju pracy</h2>");
-
-            sb.AppendLine("""
-        <table>
-        <thead>
-        <tr>
-            <th>Rodzaj pracy</th>
-            <th>Liczba wpisów</th>
-            <th class="amount">Łączna kwota</th>
-        </tr>
-        </thead>
-        <tbody>
-        """);
-
-            var rateGroups = entries
-                .GroupBy(x => x.RateType?.Name ?? "Brak typu")
-                .OrderBy(x => x.Key);
-
-            foreach (var group in rateGroups)
-            {
-                sb.AppendLine("<tr>");
-                sb.AppendLine($"<td>{Encode(group.Key)}</td>");
-                sb.AppendLine($"<td>{group.Count()}</td>");
-               
-                sb.AppendLine("</tr>");
-            }
-
-            sb.AppendLine("</tbody></table>");
-           
-            sb.AppendLine("</div>");
-
-            // Stopka
-            sb.AppendLine($"""
-        <div class="footer">
-            Raport wygenerowany: {DateTime.Now.ToString("dd.MM.yyyy HH:mm", culture)}
-            <br>
-            DoctorPraca
-        </div>
-        """);
-
-            sb.AppendLine("</div></body></html>");
-
-            return sb.ToString();
-        }
+      
 
         // Pobierz wszystkie miejsca pracy
         public async Task<List<Workplace>> GetAllAsync()
@@ -840,6 +486,164 @@ namespace DoctorPraca.Services
             _context.SaveChangesAsync();
                         return true;
 
+        }
+
+        internal async Task UpdateWorkScheduleForMonth(
+      List<RateTypeScheduleViewModel> items,
+      int year,
+      int month)
+        {
+            int workplaceId = items.FirstOrDefault()?.RateType.WorkplaceId ?? 0;
+
+            if (workplaceId == 0)
+                throw new InvalidOperationException("Nie znaleziono przychodni.");
+
+            await using var transaction =
+                await _context.Database.BeginTransactionAsync();
+
+            try
+            {
+                // 1. Usuwamy dotychczasowy harmonogram
+                var deleteSchedules = await _context.WorkSchedules
+                    .Where(x => x.RateType.WorkplaceId == workplaceId &&
+                                x.DayOfWeek >= 1 &&
+                                x.DayOfWeek <= 7)
+                    .ToListAsync();
+
+                _context.WorkSchedules.RemoveRange(deleteSchedules);
+
+                // 2. Dodajemy nowy harmonogram
+                var schedules = MapToWorkSchedules(items);
+
+                _context.WorkSchedules.AddRange(schedules);
+
+                // 3. Usuwamy wpisy WorkEntry z wybranego miesiąca
+                var workEntriesToUpdate = await _context.WorkEntries
+                    .Where(x => x.WorkplaceId == workplaceId &&
+                                x.Date.Year == year &&
+                                x.Date.Month == month)
+                    .ToListAsync();
+
+                _context.WorkEntries.RemoveRange(workEntriesToUpdate);
+
+                // 4. Generujemy nowe WorkEntry na podstawie harmonogramu
+                var newWorkEntries = MapToWorkEntries(
+                    items,
+                    year,
+                    month,
+                    workplaceId);
+
+                _context.WorkEntries.AddRange(newWorkEntries);
+
+                // 5. Zapisujemy zmiany
+                await _context.SaveChangesAsync();
+
+                await transaction.CommitAsync();
+            }
+            catch
+            {
+                await transaction.RollbackAsync();
+                throw;
+            }
+        }
+        private List<WorkEntry> MapToWorkEntries(
+    List<RateTypeScheduleViewModel> items,
+    int year,
+    int month,
+    int workplaceId)
+        {
+            var result = new List<WorkEntry>();
+
+            int daysInMonth = DateTime.DaysInMonth(year, month);
+
+            var culture = new System.Globalization.CultureInfo("pl-PL");
+
+            foreach (var item in items)
+            {
+                for (int day = 1; day <= daysInMonth; day++)
+                {
+                    var date = new DateTime(year, month, day);
+
+                    // Poniedziałek = 1, niedziela = 7
+                    int dayOfWeek = ((int)date.DayOfWeek + 6) % 7 + 1;
+
+                    string value = dayOfWeek switch
+                    {
+                        1 => item.Monday,
+                        2 => item.Tuesday,
+                        3 => item.Wednesday,
+                        4 => item.Thursday,
+                        5 => item.Friday,
+                        6 => item.Saturday,
+                        7 => item.Sunday,
+                        _ => ""
+                    };
+
+                    if (!decimal.TryParse(
+                        value,
+                        System.Globalization.NumberStyles.Number,
+                        culture,
+                        out decimal quantity))
+                    {
+                        continue;
+                    }
+
+                    if (quantity <= 0)
+                        continue;
+
+                    result.Add(new WorkEntry
+                    {
+                        WorkplaceId = workplaceId,
+                        RateTypeId = item.RateType.Id,
+                        Date = date,
+                        Quantity = quantity,
+                        RateSnapshot = item.RateType.Rate
+                    });
+                }
+            }
+
+            return result;
+        }
+        private List<WorkSchedule> MapToWorkSchedules(
+    List<RateTypeScheduleViewModel> items)
+        {
+            var result = new List<WorkSchedule>();
+
+            foreach (var item in items)
+            {
+                AddSchedule(result, item, 1, item.Monday);
+                AddSchedule(result, item, 2, item.Tuesday);
+                AddSchedule(result, item, 3, item.Wednesday);
+                AddSchedule(result, item, 4, item.Thursday);
+                AddSchedule(result, item, 5, item.Friday);
+                AddSchedule(result, item, 6, item.Saturday);
+                AddSchedule(result, item, 7, item.Sunday);
+            }
+
+            return result;
+        }
+        private void AddSchedule(
+    List<WorkSchedule> result,
+    RateTypeScheduleViewModel item,
+    int dayOfWeek,
+    string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                return;
+
+            if (!decimal.TryParse(value, out decimal quantity))
+                return;
+
+            if (quantity <= 0)
+                return;
+
+            result.Add(new WorkSchedule
+            {
+                Id = Guid.NewGuid(),
+                RateTypeId = item.RateType.Id,
+                DayOfWeek = dayOfWeek,
+                Quantity = quantity
+            });
         }
     }
 }

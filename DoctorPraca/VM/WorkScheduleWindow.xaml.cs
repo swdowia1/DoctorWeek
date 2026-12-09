@@ -24,10 +24,11 @@ namespace DoctorPraca.VM
     /// </summary>
     public partial class WorkScheduleWindow : Window
     {
-        private readonly WorkplaceService _workScheduleService;
+        private readonly WorkplaceService _service;
         private readonly int _workplaceId;
         private readonly Workplace _workplace;
-
+        private string _currentMonth = DateTime.Now.ToString("MMMM yyyy", CultureInfo.GetCultureInfo("pl-PL"));
+        private string _nextMonth = DateTime.Now.AddMonths(1).ToString("MMMM yyyy", CultureInfo.GetCultureInfo("pl-PL"));
         private List<RateTypeScheduleViewModel> _items = new();
 
         public WorkScheduleWindow(
@@ -35,8 +36,9 @@ namespace DoctorPraca.VM
             Workplace workplace)
         {
             InitializeComponent();
-
-            _workScheduleService = workScheduleService;
+            btnCurrentMonth.Content = _currentMonth;
+            btnCurrentNext.Content = _nextMonth;
+            _service = workScheduleService;
             _workplaceId = workplace.Id;
             _workplace = workplace;
 
@@ -54,11 +56,11 @@ namespace DoctorPraca.VM
             try
             {
                 // Pobranie aktywnych typów rozliczeń
-                var rateTypes = await _workScheduleService
+                var rateTypes = await _service
                     .GetRateTypesAsync(_workplaceId);
 
                 // Pobranie istniejącego harmonogramu
-                var schedules = await _workScheduleService
+                var schedules = await _service
                     .GetWorkSchedules(_workplaceId);
 
                 // Utworzenie obiektów widoku
@@ -73,7 +75,7 @@ namespace DoctorPraca.VM
                         if (schedule == null || schedule.Quantity == 0)
                             return "";
 
-                        return (schedule.Quantity / 60m).ToString(
+                        return (schedule.Quantity).ToString(
                             "0.##",
                             CultureInfo.GetCultureInfo("pl-PL"));
                     }
@@ -115,5 +117,46 @@ namespace DoctorPraca.VM
         {
             DialogService.ShowError("Funkcja zapisu harmonogramu nie została jeszcze zaimplementowana.");
         }
+
+        private void BtnReset_Click(object sender, RoutedEventArgs e)
+        {
+            if (DialogService.ShowQuestion("Czy na pewno chcesz zresetować harmonogram?"))
+            {
+                foreach (var item in _items)
+                {
+                    item.Monday = "";
+                    item.Tuesday = "";
+                    item.Wednesday = "";
+                    item.Thursday = "";
+                    item.Friday = "";
+                    item.Saturday = "";
+                    item.Sunday = "";
+                }
+            }
+        }
+
+        private async void btnCurrentMonth_Click(object sender, RoutedEventArgs e)
+        {
+            int year = DateTime.Now.Year;
+            int month = DateTime.Now.Month;
+            if (DialogService.ShowQuestion($"Czy wykonać aktualizacj na {_currentMonth}?\noperacja nie odwracalna"))
+            {
+                 await _service.UpdateWorkScheduleForMonth(_items, year, month);
+                DialogService.ShowInfo($"Harmonogram został zaktualizowany na {_currentMonth}.");
+            }
+        }
+
+        private async void btnCurrentNext_Click(object sender, RoutedEventArgs e)
+        {
+            DateTime nextMonth = DateTime.Now.AddMonths(1);
+            int year = nextMonth.Year;
+            int month = nextMonth.Month;
+            if (DialogService.ShowQuestion($"Czy wykonać aktualizacj na {_nextMonth}?\noperacja nie odwracalna"))
+            {
+                await _service.UpdateWorkScheduleForMonth(_items, year, month);
+                DialogService.ShowInfo($"Harmonogram został zaktualizowany na {_nextMonth}.");
+            }
+        }
     }
+
 }

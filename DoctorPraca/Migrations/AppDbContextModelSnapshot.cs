@@ -87,9 +87,9 @@ namespace DoctorPraca.Migrations
 
             modelBuilder.Entity("DoctorPraca.Model.WorkSchedule", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("DayOfWeek")
                         .HasColumnType("INTEGER");
