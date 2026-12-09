@@ -1,4 +1,5 @@
-﻿using DoctorPraca.Model;
+﻿using DoctorPraca.Dialogs;
+using DoctorPraca.Model;
 using DoctorPraca.Services;
 using DoctorPraca.VMclass;
 using System;
@@ -103,6 +104,16 @@ namespace DoctorPraca.VM
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
             }
+        }
+
+        private void BtnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+
+        private void BtnSave_Click(object sender, RoutedEventArgs e)
+        {
+            DialogService.ShowError("Funkcja zapisu harmonogramu nie została jeszcze zaimplementowana.");
         }
     }
 }

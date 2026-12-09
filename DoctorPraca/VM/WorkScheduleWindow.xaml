@@ -7,63 +7,224 @@
         MinHeight="500"
         MinWidth="850"
         WindowStartupLocation="CenterOwner"
-   >
+      >
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto"
-              HorizontalScrollBarVisibility="Auto">
+    <Grid Margin="20">
 
-        <ItemsControl x:Name="ScheduleList">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
 
-            <ItemsControl.ItemTemplate>
-                <DataTemplate>
+        <!-- Nagłówek okna -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
 
-                    <Border BorderBrush="{DynamicResource BorderBrush}"
-                        BorderThickness="0,0,0,1"
-                        Padding="8">
+            <TextBlock Text="Planowanie tygodnia pracy"
+                       FontSize="24"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextBrush}"
+                       Margin="0,0,0,5"/>
 
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="160"/>
-                                <ColumnDefinition Width="80"/>
-                                <ColumnDefinition Width="80"/>
-                                <ColumnDefinition Width="80"/>
-                                <ColumnDefinition Width="80"/>
-                                <ColumnDefinition Width="80"/>
-                                <ColumnDefinition Width="80"/>
-                                <ColumnDefinition Width="80"/>
-                            </Grid.ColumnDefinitions>
+            <TextBlock Text="Ustal liczbę godzin pracy dla każdego typu rozliczenia."
+                       FontSize="13"
+                       Foreground="Gray"/>
 
-                            <TextBlock Grid.Column="0"
-                                   Text="{Binding RateType.Name}"
-                                   VerticalAlignment="Center"
-                                   FontWeight="SemiBold"/>
+        </StackPanel>
 
-                            <TextBox Grid.Column="1"
-                                 Text="{Binding Monday, UpdateSourceTrigger=PropertyChanged}"/>
+        <!-- Tabela harmonogramu -->
+        <Border Grid.Row="1"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="12">
 
-                            <TextBox Grid.Column="2"
-                                 Text="{Binding Tuesday, UpdateSourceTrigger=PropertyChanged}"/>
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Auto">
 
-                            <TextBox Grid.Column="3"
-                                 Text="{Binding Wednesday, UpdateSourceTrigger=PropertyChanged}"/>
+                <StackPanel>
 
-                            <TextBox Grid.Column="4"
-                                 Text="{Binding Thursday, UpdateSourceTrigger=PropertyChanged}"/>
+                    <!-- Nagłówki dni tygodnia -->
+                    <Grid Margin="0,0,0,10">
 
-                            <TextBox Grid.Column="5"
-                                 Text="{Binding Friday, UpdateSourceTrigger=PropertyChanged}"/>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="160"/>
 
-                            <TextBox Grid.Column="6"
-                                 Text="{Binding Saturday, UpdateSourceTrigger=PropertyChanged}"/>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="80"/>
+                        </Grid.ColumnDefinitions>
 
-                            <TextBox Grid.Column="7"
-                                 Text="{Binding Sunday, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Grid.Column="0"
+                                   Text="Typ rozliczenia"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center"/>
 
-                        </Grid>
-                    </Border>
+                        <TextBlock Grid.Column="1"
+                                   Text="Poniedziałek"
+                                   FontWeight="SemiBold"
+                                   TextAlignment="Center"
+                                   TextWrapping="Wrap"/>
 
-                </DataTemplate>
-            </ItemsControl.ItemTemplate>
-        </ItemsControl>
-    </ScrollViewer>
+                        <TextBlock Grid.Column="2"
+                                   Text="Wtorek"
+                                   FontWeight="SemiBold"
+                                   TextAlignment="Center"/>
+
+                        <TextBlock Grid.Column="3"
+                                   Text="Środa"
+                                   FontWeight="SemiBold"
+                                   TextAlignment="Center"/>
+
+                        <TextBlock Grid.Column="4"
+                                   Text="Czwartek"
+                                   FontWeight="SemiBold"
+                                   TextAlignment="Center"/>
+
+                        <TextBlock Grid.Column="5"
+                                   Text="Piątek"
+                                   FontWeight="SemiBold"
+                                   TextAlignment="Center"/>
+
+                        <TextBlock Grid.Column="6"
+                                   Text="Sobota"
+                                   FontWeight="SemiBold"
+                                   TextAlignment="Center"/>
+
+                        <TextBlock Grid.Column="7"
+                                   Text="Niedziela"
+                                   FontWeight="SemiBold"
+                                   TextAlignment="Center"/>
+
+                    </Grid>
+
+                    <Separator Margin="0,0,0,5"/>
+
+                    <!-- Lista typów rozliczeń -->
+                    <ItemsControl x:Name="ScheduleList">
+
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+
+                                <Border BorderBrush="{DynamicResource BorderBrush}"
+                                        BorderThickness="0,0,0,1"
+                                        Padding="5,10">
+
+                                    <Grid>
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="160"/>
+
+                                            <ColumnDefinition Width="80"/>
+                                            <ColumnDefinition Width="80"/>
+                                            <ColumnDefinition Width="80"/>
+                                            <ColumnDefinition Width="80"/>
+                                            <ColumnDefinition Width="80"/>
+                                            <ColumnDefinition Width="80"/>
+                                            <ColumnDefinition Width="80"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Typ rozliczenia -->
+                                        <TextBlock Grid.Column="0"
+                                                   Text="{Binding RateType.Name}"
+                                                   VerticalAlignment="Center"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextBrush}"/>
+
+                                        <!-- Poniedziałek -->
+                                        <TextBox Grid.Column="1"
+                                                 Text="{Binding Monday, UpdateSourceTrigger=PropertyChanged}"
+                                                 Width="60"
+                                                 Height="32"
+                                                 HorizontalContentAlignment="Center"
+                                                 VerticalContentAlignment="Center"/>
+
+                                        <!-- Wtorek -->
+                                        <TextBox Grid.Column="2"
+                                                 Text="{Binding Tuesday, UpdateSourceTrigger=PropertyChanged}"
+                                                 Width="60"
+                                                 Height="32"
+                                                 HorizontalContentAlignment="Center"
+                                                 VerticalContentAlignment="Center"/>
+
+                                        <!-- Środa -->
+                                        <TextBox Grid.Column="3"
+                                                 Text="{Binding Wednesday, UpdateSourceTrigger=PropertyChanged}"
+                                                 Width="60"
+                                                 Height="32"
+                                                 HorizontalContentAlignment="Center"
+                                                 VerticalContentAlignment="Center"/>
+
+                                        <!-- Czwartek -->
+                                        <TextBox Grid.Column="4"
+                                                 Text="{Binding Thursday, UpdateSourceTrigger=PropertyChanged}"
+                                                 Width="60"
+                                                 Height="32"
+                                                 HorizontalContentAlignment="Center"
+                                                 VerticalContentAlignment="Center"/>
+
+                                        <!-- Piątek -->
+                                        <TextBox Grid.Column="5"
+                                                 Text="{Binding Friday, UpdateSourceTrigger=PropertyChanged}"
+                                                 Width="60"
+                                                 Height="32"
+                                                 HorizontalContentAlignment="Center"
+                                                 VerticalContentAlignment="Center"/>
+
+                                        <!-- Sobota -->
+                                        <TextBox Grid.Column="6"
+                                                 Text="{Binding Saturday, UpdateSourceTrigger=PropertyChanged}"
+                                                 Width="60"
+                                                 Height="32"
+                                                 HorizontalContentAlignment="Center"
+                                                 VerticalContentAlignment="Center"/>
+
+                                        <!-- Niedziela -->
+                                        <TextBox Grid.Column="7"
+                                                 Text="{Binding Sunday, UpdateSourceTrigger=PropertyChanged}"
+                                                 Width="60"
+                                                 Height="32"
+                                                 HorizontalContentAlignment="Center"
+                                                 VerticalContentAlignment="Center"/>
+
+                                    </Grid>
+
+                                </Border>
+
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+
+                    </ItemsControl>
+
+                </StackPanel>
+
+            </ScrollViewer>
+
+        </Border>
+
+        <!-- Przyciski -->
+        <StackPanel Grid.Row="2"
+            Orientation="Horizontal"
+            HorizontalAlignment="Right"
+            Margin="0,15,0,0">
+
+            <Button Content="Anuluj"
+            Width="110"
+            Height="38"
+            Margin="0,0,10,0"
+            Click="BtnCancel_Click"/>
+
+            <Button Content="Zapisz"
+            Width="110"
+            Height="38"
+            Click="BtnSave_Click"/>
+
+        </StackPanel>
+
+    </Grid>
+
 </Window>
